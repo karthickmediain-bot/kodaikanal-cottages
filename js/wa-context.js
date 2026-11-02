@@ -22,7 +22,6 @@
     "2-bedroom-cottage-in-kodaikanal": ["2 Bedroom Cottage", "Hi, I checked your 2 Bedroom Cottage in Kodaikanal page and I need the rate for my dates."],
     "5-bedroom-cottage-in-kodaikanal": ["5 Bedroom Cottage", "Hi, I checked your 5 Bedroom Cottage in Kodaikanal page and I need a quote."],
     "tour-packages-in-kodaikanal": ["Tour Packages", "Hi, I checked your Kodaikanal Tour Packages page and I need a quote."],
-    "sleeping-tour-packages-in-kodaikanal": ["Tour Packages", "Hi, I checked your Kodaikanal Tour Packages page and I need a quote."],
     "kodaikanal-one-day-trip-package": ["1 Day Tour Package", "Hi, I checked your Kodaikanal 1 Day Tour Package page and I need a quote."],
     "kodaikanal-2-days-tour-package": ["2 Day Tour Package", "Hi, I checked your Kodaikanal 2 Day Tour Package page and I need a quote."],
     "kodaikanal-tour-packages-for-3-days": ["3 Day Tour Package", "Hi, I checked your Kodaikanal 3 Day Tour Package page and I need a quote."],
