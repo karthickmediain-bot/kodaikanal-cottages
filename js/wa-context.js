@@ -20,6 +20,7 @@
     "villas-in-kodaikanal": ["Villas in Kodaikanal", "Hi, I checked your Villas in Kodaikanal page and I need a quote."],
     "4-bedroom-cottage-in-kodaikanal": ["4 Bedroom Cottage", "Hi, I checked your 4 Bedroom Cottage in Kodaikanal page and I need a quote for our group."],
     "2-bedroom-cottage-in-kodaikanal": ["2 Bedroom Cottage", "Hi, I checked your 2 Bedroom Cottage in Kodaikanal page and I need the rate for my dates."],
+    "happy-points-cottages-kodaikanal": ["Happy Points Cottages", "Hi, I checked your Happy Points Cottages page and I need a quote."],
     "5-bedroom-cottage-in-kodaikanal": ["5 Bedroom Cottage", "Hi, I checked your 5 Bedroom Cottage in Kodaikanal page and I need a quote."],
     "tour-packages-in-kodaikanal": ["Tour Packages", "Hi, I checked your Kodaikanal Tour Packages page and I need a quote."],
     "kodaikanal-one-day-trip-package": ["1 Day Tour Package", "Hi, I checked your Kodaikanal 1 Day Tour Package page and I need a quote."],

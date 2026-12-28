@@ -1,0 +1,19 @@
+/* Extra pieces used only by the individual property pages (hpp- prefix).
+   Loaded after css/happy-points.css. Every rule here targets a new class, so no rule in
+   happy-points.css is overridden. */
+
+/* Option cards: one card for a whole property, four for Hide Away */
+.hpp-opts.hpp-opts--one { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) {
+  .hpp-opts.hpp-opts--one { grid-template-columns: minmax(0, 420px); }
+  .hpp-opts.hpp-opts--four { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 960px) {
+  .hpp-opts.hpp-opts--four { grid-template-columns: repeat(4, 1fr); }
+}
+
+
+/* Map placeholder, shown until the Google Maps link is added */
+.hpp-mapph { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 300px; padding: 24px; text-align: center; border: 2px dashed #9db7be; border-radius: 16px; background: #eef5f7; color: #103e4e; }
+.hpp-mapph b { font-size: 1.05rem; }
+.hpp-mapph span { max-width: 32ch; font-size: .9rem; color: #4c5d63; }
