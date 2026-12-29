@@ -12,8 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css?v=hdr15" />
-  <link rel="stylesheet" href="css/happy-points.css?v=23" />
-  <link rel="stylesheet" href="css/property-pages.css?v=1" />
+  <link rel="stylesheet" href="css/happy-points.css?v=25" />
+  <link rel="stylesheet" href="css/property-pages.css?v=22" />
   <script>document.documentElement.className += " hpp-js";</script>
 </head>
 <body class="hpp-page">
@@ -48,11 +48,11 @@
         <div class="hpp-hero-grid">
           <div class="hpp-main">
             <div class="hpp-mosaic">
-              <button type="button" class="hpp-tile" data-open="front"><img src="images/properties/placeholder-wide.svg" alt="Hide Away photo coming soon" width="1280" height="582" fetchpriority="high" /></button>
-              <button type="button" class="hpp-tile" data-open="bedroom-1"><img src="images/placeholder-photo.svg" alt="Bedroom photo coming soon" width="600" height="750" /></button>
-              <button type="button" class="hpp-tile" data-open="living-room"><img src="images/placeholder-photo.svg" alt="Living room photo coming soon" width="600" height="750" /></button>
-              <button type="button" class="hpp-tile" data-open="bathroom"><img src="images/placeholder-photo.svg" alt="Bathroom photo coming soon" width="600" height="750" /></button>
-              <button type="button" class="hpp-tile hpp-tile--views" data-open="view-1"><img src="images/placeholder-photo.svg" alt="View photo coming soon" width="600" height="750" /><span class="hpp-more">See all photos</span></button>
+              <button type="button" class="hpp-tile" data-open="front"><img src="images/properties/hide-away/front.webp" alt="Hide Away from outside at Hide Away" width="1600" height="720" fetchpriority="high" /></button>
+              <button type="button" class="hpp-tile" data-open="bedroom-1"><img src="images/properties/hide-away/bedroom-1.webp" alt="Bedroom 1 at Hide Away" width="1000" height="456" /></button>
+              <button type="button" class="hpp-tile" data-open="living-1"><img src="images/properties/hide-away/living-1.webp" alt="Living room at Hide Away" width="1000" height="456" /></button>
+              <button type="button" class="hpp-tile" data-open="outside-2"><img src="images/properties/hide-away/outside-2.webp" alt="Hide Away from outside at Hide Away" width="1000" height="456" /></button>
+              <button type="button" class="hpp-tile" data-open="bathroom-1"><img src="images/properties/hide-away/bathroom-1.webp" alt="Attached bathroom at Hide Away" width="1000" height="750" /><span class="hpp-more">See all photos</span></button>
             </div>
             <div class="hpp-titlebar">
               <div>
@@ -85,39 +85,58 @@
               <div><h2>Hide Away</h2><p class="hpp-card-note">Stay only &middot; Wi-Fi &middot; Parking &middot; Caretaker</p></div>
               <p class="hpp-price-line"><b>&#8377;3,000</b><span>/ night</span></p>
             </div>
-            <form class="hpp-form" id="hpp-form" novalidate aria-label="Check availability at Hide Away">
-              <div class="hpp-joined">
-                <div class="hpp-field"><label for="hpp-in">Check in</label><input type="date" id="hpp-in" data-field="check_in" required /></div>
-                <div class="hpp-field"><label for="hpp-out">Check out</label><input type="date" id="hpp-out" data-field="check_out" required /></div>
-                <div class="hpp-field"><label for="hpp-cot">Cottages</label>
-                  <select id="hpp-cot"><option value="1">1 cottage</option><option value="2">2 cottages</option><option value="3">3 cottages</option><option value="4">4 cottages</option></select>
-                  <input type="hidden" id="hpp-cot-text" data-field="cottage" value="1 cottage" /></div>
-                <div class="hpp-field"><label for="hpp-guests">Guests</label><select id="hpp-guests" data-field="guests"></select></div>
-              </div>
-              <div class="hpp-policy">
-                <h3>Rates and payment</h3>
-                <div class="hpp-field"><span class="hpp-vh" id="hpp-season-l">Season</span>
+            <form class="hpp-form hpp-form--steps" id="hpp-form" novalidate aria-label="Check availability at Hide Away">
+              <fieldset class="hpp-step">
+                <legend class="hpp-step-h"><span class="hpp-step-n">1</span>Pick your dates</legend>
+                <div class="hpp-joined">
+                  <div class="hpp-field"><label for="hpp-in">Check in</label><input type="date" id="hpp-in" data-field="check_in" required /></div>
+                  <div class="hpp-field"><label for="hpp-out">Check out</label><input type="date" id="hpp-out" data-field="check_out" required /></div>
+                </div>
+              </fieldset>
+              <fieldset class="hpp-step">
+                <legend class="hpp-step-h"><span class="hpp-step-n">2</span>Choose your stay</legend>
+                <div class="hpp-joined">
+                  <div class="hpp-field"><label for="hpp-cot">Cottages</label>
+                    <select id="hpp-cot"><option value="1">1 cottage</option><option value="2">2 cottages</option><option value="3">3 cottages</option><option value="4">4 cottages</option></select>
+                    <input type="hidden" id="hpp-cot-text" data-field="cottage" value="1 cottage" /></div>
+                  <div class="hpp-field"><label for="hpp-guests">Guests</label><select id="hpp-guests" data-field="guests"></select></div>
+                </div>
+                <div class="hpp-field"><span class="hpp-step-l" id="hpp-season-l">Season</span>
                   <div class="hpp-seg" role="group" aria-labelledby="hpp-season-l">
-                    <button type="button" data-season="off" aria-pressed="true">Non-season &#8377;3,000</button>
-                    <button type="button" data-season="peak" aria-pressed="false">Peak season &#8377;5,000</button>
+                    <button type="button" data-season="off" aria-pressed="true">Non-season<b>&#8377;3,000</b></button>
+                    <button type="button" data-season="peak" aria-pressed="false">Peak season<b>&#8377;5,000</b></button>
                   </div></div>
                 <label class="hpp-check"><input type="checkbox" id="hpp-fire" /> Add a campfire (&#8377;1,500)</label>
-                <p class="hpp-pol-line">30% advance holds your dates. Balance at check-in. No refunds, but you can reschedule or transfer.</p>
+              </fieldset>
+              <div class="hpp-step hpp-step--last">
+                <h3 class="hpp-step-h"><span class="hpp-step-n">3</span>Your estimate</h3>
+                <div class="hpp-est" aria-live="polite">
+                  <div class="hpp-est-top"><small id="est-label">Estimate, 1 night</small><b id="est-total">₹3,000</b></div>
+                  <p class="hpp-est-line" id="est-adv">Advance to confirm (30%): ₹900. Balance at check-in.</p>
+                  <p class="hpp-est-line" id="est-add" hidden></p>
+                  <p class="hpp-warn" id="est-warn" hidden></p>
+                </div>
+                <div class="hpp-field hpp-phone"><label for="hpp-phone">Your mobile number</label><input type="tel" id="hpp-phone" data-field="phone" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" required /></div>
+                <input type="hidden" id="hpp-msg" data-field="message" />
+                <p class="hpp-err" id="hpp-err" role="alert"></p>
+                <button type="submit" class="hpp-btn hpp-btn-dark hpp-btn-block"><svg class="hpp-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3.5c-4.7 0-8.5 3.8-8.5 8.5 0 1.5.4 2.9 1.1 4.2L3.5 20.5l4.5-1.1c1.2.6 2.6 1 4 1 4.7 0 8.5-3.8 8.5-8.5S16.7 3.5 12 3.5Z"/></svg>Check availability on WhatsApp</button>
+                <p class="hpp-reassure">No payment now. The team confirms the final price for your dates.</p>
               </div>
-              <div class="hpp-field"><label for="hpp-phone">Mobile number (optional)</label><input type="tel" id="hpp-phone" data-field="phone" inputmode="tel" autocomplete="tel" placeholder="So we can call if WhatsApp fails" /></div>
-              <input type="hidden" id="hpp-msg" data-field="message" />
-              <div class="hpp-est" aria-live="polite">
-                <div class="hpp-est-top"><small id="est-label">Estimate, 1 night</small><b id="est-total">₹3,000</b></div>
-                <p class="hpp-est-line" id="est-adv">Advance to confirm (30%): ₹900. Balance at check-in.</p>
-                <p class="hpp-est-line" id="est-add" hidden></p>
-                <p class="hpp-warn" id="est-warn" hidden></p>
-              </div>
-              <p class="hpp-err" id="hpp-err" role="alert"></p>
-              <button type="submit" class="hpp-btn hpp-btn-dark hpp-btn-block"><svg class="hpp-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3.5c-4.7 0-8.5 3.8-8.5 8.5 0 1.5.4 2.9 1.1 4.2L3.5 20.5l4.5-1.1c1.2.6 2.6 1 4 1 4.7 0 8.5-3.8 8.5-8.5S16.7 3.5 12 3.5Z"/></svg>Check availability on WhatsApp</button>
-              <p class="hpp-reassure">No payment now. The team confirms the final price for your dates.</p>
-              <div class="hpp-time"><svg class="hpp-i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><p>Check-in 12 PM &middot; Check-out 10 AM. Early check-in is free, subject to availability.</p></div>
-              <div class="hpp-chips" aria-label="Booking rules">
-                <span class="hpp-chip">Booker 21+</span><span class="hpp-chip hpp-chip--ok">Children welcome</span><span class="hpp-chip">No alcohol</span><span class="hpp-chip">No pets</span><span class="hpp-chip">No unmarried couples</span>
+              <div class="hpp-know">
+                <h3 class="hpp-know-h">Before you book</h3>
+                <ul class="hpp-kbf">
+                  <li><svg class="hpp-i" aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M3.5 10h17M7 15h3"/></svg><div><b>Pay 30% to hold</b><span>Balance at check-in</span></div></li>
+                  <li><svg class="hpp-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18.5 3v4h-4M5.5 21v-4h4"/></svg><div><b>Reschedule or transfer</b><span>No refunds</span></div></li>
+                  <li><svg class="hpp-i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><b>Check-in 12 PM</b><span>Early check-in is free, subject to availability</span></div></li>
+                  <li><svg class="hpp-i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><b>Check-out 10 AM</b></div></li>
+                </ul>
+                <ul class="hpp-kbr" aria-label="Booking rules">
+                  <li class="hpp-kbr-ok"><svg class="hpp-i" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Children welcome</li>
+                  <li><svg class="hpp-i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.5 3.5-5.5 7-5.5s6.2 2 7 5.5"/></svg>Booker must be 21+</li>
+                  <li class="hpp-kbr-ok"><svg class="hpp-i" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Parking on site</li>
+                  <li class="hpp-kbr-ok"><svg class="hpp-i" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Caretaker on site</li>
+                  <li class="hpp-kbr-ok"><svg class="hpp-i" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Wi-Fi included</li>
+                </ul>
               </div>
             </form>
           </div>
@@ -129,27 +148,32 @@
     <!-- 2. PHOTOS -->
     <section class="hpp-sec hpp-sec--alt" id="photos">
       <div class="hpp-wrap">
-        <header class="hpp-head hpp-rv"><span class="hpp-kicker">Photos</span><h2>Peek Inside Hide Away</h2><p>Photos of Hide Away are on their way. These placeholders show where each shot will appear.</p></header>
+        <header class="hpp-head hpp-rv"><span class="hpp-kicker">Photos</span><h2>Peek Inside Hide Away</h2><p>A look around Hide Away: the rooms, the views and the space outside.</p></header>
         <div class="hpp-filters" id="hpp-filters" role="group" aria-label="Filter photos">
           <button type="button" data-g="all" aria-pressed="true">All</button>
           <button type="button" data-g="outside" aria-pressed="false">Outside</button>
           <button type="button" data-g="bedrooms" aria-pressed="false">Bedrooms</button>
           <button type="button" data-g="living" aria-pressed="false">Living room</button>
           <button type="button" data-g="bathroom" aria-pressed="false">Bathroom</button>
-          <button type="button" data-g="garden" aria-pressed="false">Garden</button>
-          <button type="button" data-g="views" aria-pressed="false">Views</button>
+          <button type="button" data-g="campfire" aria-pressed="false">Campfire</button>
         </div>
         <div class="hpp-grid" id="hpp-grid">
-          <button type="button" class="hpp-tile hpp-tile--wide" data-g="outside" data-cap="Hide Away from outside" data-id="front"><img src="images/properties/placeholder-wide.svg" alt="Hide Away from outside, photo coming soon" width="1280" height="582" loading="lazy" /><span class="hpp-cap">Hide Away from outside</span></button>
-          <button type="button" class="hpp-tile" data-g="bedrooms" data-cap="Bedroom 1" data-id="bedroom-1"><img src="images/placeholder-photo.svg" alt="Bedroom 1 at Hide Away, photo coming soon" width="600" height="750" loading="lazy" /><span class="hpp-cap">Bedroom 1</span></button>
-          <button type="button" class="hpp-tile" data-g="bedrooms" data-cap="Bedroom 2" data-id="bedroom-2"><img src="images/placeholder-photo.svg" alt="Bedroom 2 at Hide Away, photo coming soon" width="600" height="750" loading="lazy" /><span class="hpp-cap">Bedroom 2</span></button>
-          <button type="button" class="hpp-tile" data-g="bedrooms" data-cap="Bedroom 3" data-id="bedroom-3"><img src="images/placeholder-photo.svg" alt="Bedroom 3 at Hide Away, photo coming soon" width="600" height="750" loading="lazy" /><span class="hpp-cap">Bedroom 3</span></button>
-          <button type="button" class="hpp-tile" data-g="bedrooms" data-cap="Bedroom 4" data-id="bedroom-4"><img src="images/placeholder-photo.svg" alt="Bedroom 4 at Hide Away, photo coming soon" width="600" height="750" loading="lazy" /><span class="hpp-cap">Bedroom 4</span></button>
-          <button type="button" class="hpp-tile" data-g="living" data-cap="Living room" data-id="living-room"><img src="images/placeholder-photo.svg" alt="Living room, photo coming soon" width="600" height="750" loading="lazy" /><span class="hpp-cap">Living room</span></button>
-          <button type="button" class="hpp-tile" data-g="bathroom" data-cap="Attached bathroom" data-id="bathroom"><img src="images/placeholder-photo.svg" alt="Attached bathroom, photo coming soon" width="600" height="750" loading="lazy" /><span class="hpp-cap">Attached bathroom</span></button>
-          <button type="button" class="hpp-tile" data-g="garden" data-cap="Garden" data-id="garden"><img src="images/placeholder-photo.svg" alt="Garden, photo coming soon" width="600" height="750" loading="lazy" /><span class="hpp-cap">Garden</span></button>
-          <button type="button" class="hpp-tile hpp-tile--views" data-g="views" data-cap="View from Hide Away" data-id="view-1"><img src="images/placeholder-photo.svg" alt="View from Hide Away, photo coming soon" width="600" height="750" loading="lazy" /><span class="hpp-cap">View from Hide Away</span></button>
-          <button type="button" class="hpp-tile hpp-tile--views" data-g="views" data-cap="View from Hide Away" data-id="view-2"><img src="images/placeholder-photo.svg" alt="View from Hide Away, photo coming soon" width="600" height="750" loading="lazy" /><span class="hpp-cap">View from Hide Away</span></button>
+          <button type="button" class="hpp-tile hpp-tile--wide" data-g="outside" data-cap="Hide Away from outside" data-id="front"><img src="images/properties/hide-away/front.webp" alt="Hide Away from outside at Hide Away" width="1600" height="720" loading="lazy" /><span class="hpp-cap">Hide Away from outside</span></button>
+          <button type="button" class="hpp-tile" data-g="outside" data-cap="Hide Away from outside" data-id="outside-2"><img src="images/properties/hide-away/outside-2.webp" alt="Hide Away from outside at Hide Away" width="1000" height="456" loading="lazy" /><span class="hpp-cap">Hide Away from outside</span></button>
+          <button type="button" class="hpp-tile" data-g="outside" data-cap="Hide Away from outside" data-id="outside-3"><img src="images/properties/hide-away/outside-3.webp" alt="Hide Away from outside at Hide Away" width="816" height="1000" loading="lazy" /><span class="hpp-cap">Hide Away from outside</span></button>
+          <button type="button" class="hpp-tile" data-g="outside" data-cap="Hide Away from outside" data-id="outside-4"><img src="images/properties/hide-away/outside-4.webp" alt="Hide Away from outside at Hide Away" width="718" height="1000" loading="lazy" /><span class="hpp-cap">Hide Away from outside</span></button>
+          <button type="button" class="hpp-tile" data-g="outside" data-cap="Hide Away from outside" data-id="outside-5"><img src="images/properties/hide-away/outside-5.webp" alt="Hide Away from outside at Hide Away" width="1000" height="450" loading="lazy" /><span class="hpp-cap">Hide Away from outside</span></button>
+          <button type="button" class="hpp-tile" data-g="outside" data-cap="Hide Away from outside" data-id="outside-6"><img src="images/properties/hide-away/outside-6.webp" alt="Hide Away from outside at Hide Away" width="1000" height="456" loading="lazy" /><span class="hpp-cap">Hide Away from outside</span></button>
+          <button type="button" class="hpp-tile" data-g="bedrooms" data-cap="Bedroom 1" data-id="bedroom-1"><img src="images/properties/hide-away/bedroom-1.webp" alt="Bedroom 1 at Hide Away" width="1000" height="456" loading="lazy" /><span class="hpp-cap">Bedroom 1</span></button>
+          <button type="button" class="hpp-tile" data-g="bedrooms" data-cap="Bedroom 2" data-id="bedroom-2"><img src="images/properties/hide-away/bedroom-2.webp" alt="Bedroom 2 at Hide Away" width="1000" height="456" loading="lazy" /><span class="hpp-cap">Bedroom 2</span></button>
+          <button type="button" class="hpp-tile" data-g="bedrooms" data-cap="Bedroom 3" data-id="bedroom-3"><img src="images/properties/hide-away/bedroom-3.webp" alt="Bedroom 3 at Hide Away" width="1000" height="450" loading="lazy" /><span class="hpp-cap">Bedroom 3</span></button>
+          <button type="button" class="hpp-tile" data-g="bedrooms" data-cap="Bedroom 4" data-id="bedroom-4"><img src="images/properties/hide-away/bedroom-4.webp" alt="Bedroom 4 at Hide Away" width="1000" height="450" loading="lazy" /><span class="hpp-cap">Bedroom 4</span></button>
+          <button type="button" class="hpp-tile" data-g="bedrooms" data-cap="Bedroom 5" data-id="bedroom-5"><img src="images/properties/hide-away/bedroom-5.webp" alt="Bedroom 5 at Hide Away" width="1000" height="450" loading="lazy" /><span class="hpp-cap">Bedroom 5</span></button>
+          <button type="button" class="hpp-tile" data-g="bedrooms" data-cap="Bedroom 6" data-id="bedroom-6"><img src="images/properties/hide-away/bedroom-6.webp" alt="Bedroom 6 at Hide Away" width="450" height="1000" loading="lazy" /><span class="hpp-cap">Bedroom 6</span></button>
+          <button type="button" class="hpp-tile" data-g="living" data-cap="Living room" data-id="living-1"><img src="images/properties/hide-away/living-1.webp" alt="Living room at Hide Away" width="1000" height="456" loading="lazy" /><span class="hpp-cap">Living room</span></button>
+          <button type="button" class="hpp-tile" data-g="living" data-cap="Living room" data-id="living-2"><img src="images/properties/hide-away/living-2.webp" alt="Living room at Hide Away" width="1000" height="450" loading="lazy" /><span class="hpp-cap">Living room</span></button>
+          <button type="button" class="hpp-tile" data-g="bathroom" data-cap="Attached bathroom" data-id="bathroom-1"><img src="images/properties/hide-away/bathroom-1.webp" alt="Attached bathroom at Hide Away" width="1000" height="750" loading="lazy" /><span class="hpp-cap">Attached bathroom</span></button>
+          <button type="button" class="hpp-tile" data-g="campfire" data-cap="Campfire area" data-id="campfire-1"><img src="images/properties/hide-away/campfire-1.webp" alt="Campfire area at Hide Away" width="750" height="1000" loading="lazy" /><span class="hpp-cap">Campfire area</span></button>
         </div>
 
         <p class="hpp-gallery-cta"><a class="hpp-btn" href="#choose">Like what you see? Choose your stay</a></p>
@@ -182,16 +206,16 @@
             <span class="hpp-opt-pick"><span class="off">Select</span><span class="on">✓ Selected</span></span>
           </button>
         </div>
-        <div class="hpp-good">
+        <div class="hpp-good hpp-good--cards">
           <strong>Good to know</strong>
           <ul>
-            <li>Rates are per night and cover the stay only.</li>
-            <li>Peak season needs at least 2 nights.</li>
-            <li>An extra bed or extra person is ₹300.</li>
-            <li>A campfire is ₹1,500 extra. Barbecue is available.</li>
+            <li><span class="hpp-gk-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5 12 4h7.5v7.5L11 20Z"/><circle cx="15.5" cy="8.5" r="1.2"/></svg></span><div><b>Rates per night</b><span>Rates are per night and cover the stay only.</span></div></li>
+            <li><span class="hpp-gk-i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><div><b>Peak season</b><span>Peak season needs at least <em>2 nights</em>.</span></div></li>
+            <li><span class="hpp-gk-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M6 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></svg></span><div><b>Extra bed or person</b><span><em>₹300</em> for an extra bed or an extra person.</span></div></li>
+            <li><span class="hpp-gk-i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3.5 5 5 5 9.5a5 5 0 0 1-10 0c0-2 1-3.2 2-4 .2 1.3.8 2 1.6 2.3C10.2 8 10.8 5.5 12 3Z"/></svg></span><div><b>Campfire and barbecue</b><span>Campfire is <em>₹1,500</em> extra. Barbecue is available.</span></div></li>
           </ul>
         </div>
-        <p class="hpp-gallery-cta"><a class="hpp-btn" href="#book">See my estimate and check availability</a></p>
+        <p class="hpp-gallery-cta hpp-gallery-cta--two"><a class="hpp-btn hpp-btn-wa" data-wa href="#" target="_blank" rel="noopener">Check availability on WhatsApp</a><a class="hpp-btn hpp-btn-line" href="tel:+917502345777">Call +91 75023 45777</a></p>
       </div>
     </section>
 
@@ -200,15 +224,15 @@
       <div class="hpp-wrap">
         <header class="hpp-head hpp-rv"><span class="hpp-kicker">Inside each cottage</span><h2>Hide Away Facilities at a Glance</h2></header>
         <div class="hpp-incl">
-          <div class="hpp-incl-box"><h3>Inside</h3><ul class="hpp-list">
+          <div class="hpp-incl-box"><div class="hpp-incl-head"><span class="hpp-incl-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7M6 10v9h12v-9M10 19v-5h4v5"/></svg></span><h3>Inside</h3><span class="hpp-incl-n">8</span></div><ul class="hpp-list">
             <li><svg class="hpp-i"><use href="#hpi-tv"/></svg>TV</li><li><svg class="hpp-i"><use href="#hpi-wifi"/></svg>Wi-Fi</li><li><svg class="hpp-i"><use href="#hpi-drop"/></svg>Hot water</li><li><svg class="hpp-i"><use href="#hpi-bolt"/></svg>Power backup</li><li><svg class="hpp-i"><use href="#hpi-cup"/></svg>Water kettle</li><li><svg class="hpp-i"><use href="#hpi-park"/></svg>Parking</li><li><svg class="hpp-i"><use href="#hpi-leaf"/></svg>Garden</li><li><svg class="hpp-i"><use href="#hpi-swing"/></svg>Children's play area</li></ul></div>
-          <div class="hpp-incl-box"><h3>Looked after</h3><ul class="hpp-list">
+          <div class="hpp-incl-box"><div class="hpp-incl-head"><span class="hpp-incl-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></span><h3>Looked after</h3><span class="hpp-incl-n">5</span></div><ul class="hpp-list">
             <li><svg class="hpp-i"><use href="#hpi-user"/></svg>Caretaker</li><li><svg class="hpp-i"><use href="#hpi-food"/></svg>Cook</li><li><svg class="hpp-i"><use href="#hpi-bell"/></svg>Room service</li><li><svg class="hpp-i"><use href="#hpi-broom"/></svg>Housekeeping</li><li><svg class="hpp-i"><use href="#hpi-car"/></svg>We can arrange your travel</li></ul></div>
-          <div class="hpp-incl-box"><h3>Food and fire</h3><ul class="hpp-list">
+          <div class="hpp-incl-box"><div class="hpp-incl-head"><span class="hpp-incl-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3.5 5 5 5 9.5a5 5 0 0 1-10 0c0-2 1-3.2 2-4 .2 1.3.8 2 1.6 2.3C10.2 8 10.8 5.5 12 3Z"/></svg></span><h3>Food and fire</h3><span class="hpp-incl-n">3</span></div><ul class="hpp-list">
             <li><svg class="hpp-i"><use href="#hpi-food"/></svg>Homemade food (order ahead)</li><li><svg class="hpp-i"><use href="#hpi-fire"/></svg>Campfire ₹1,500</li><li><svg class="hpp-i"><use href="#hpi-grill"/></svg>Barbecue available</li></ul></div>
         </div>
-        <div class="hpp-no"><h3>Not available</h3><ul><li>A self-cooking kitchen</li><li>Bathroom accessories</li><li>Pets</li></ul></div>
-        <div class="hpp-quick"><button type="button" class="hpp-add" data-add="campfire" data-label="Campfire" data-price="1500" aria-pressed="false">+ Add campfire ₹1,500</button><span class="hpp-fine" style="margin:0">Added to your estimate and your WhatsApp message.</span></div>
+        <div class="hpp-no hpp-no--x"><h3>Not available at this stay</h3><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>A self-cooking kitchen</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>Bathroom accessories</li></ul></div>
+        <div class="hpp-quick hpp-quick--promo"><span class="hpp-quick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3.5 5 5 5 9.5a5 5 0 0 1-10 0c0-2 1-3.2 2-4 .2 1.3.8 2 1.6 2.3C10.2 8 10.8 5.5 12 3Z"/></svg></span><div class="hpp-quick-txt"><b>Make the evening special</b><span>Add a campfire. It is added to your estimate and your WhatsApp message.</span></div><button type="button" class="hpp-add" data-add="campfire" data-label="Campfire" data-price="1500" aria-pressed="false">+ Add campfire ₹1,500</button></div>
       </div>
     </section>
 
@@ -219,15 +243,15 @@
         <div class="hpp-loc">
           <div>
             <ul class="hpp-dist">
-              <li><span>Pallangi Falls</span><b>4 km</b></li>
-              <li><span>Vilpatti Village View</span><b>4 km</b></li>
-              <li><span>Pepper Falls</span><b>7 km</b></li>
-              <li><span>Kodaikanal Lake and bus stand</span><b>about 6.5 km</b></li>
+              <li><span class="hpp-dist-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.7 6.5-11a6.5 6.5 0 0 0-13 0C5.5 15.3 12 21 12 21Z"/><circle cx="12" cy="10" r="2.3"/></svg></span><div class="hpp-dist-main"><span>Pallangi Falls</span><i class="hpp-dist-bar"><u style="width:57%"></u></i></div><b>4 km</b></li>
+              <li><span class="hpp-dist-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.7 6.5-11a6.5 6.5 0 0 0-13 0C5.5 15.3 12 21 12 21Z"/><circle cx="12" cy="10" r="2.3"/></svg></span><div class="hpp-dist-main"><span>Vilpatti Village View</span><i class="hpp-dist-bar"><u style="width:57%"></u></i></div><b>4 km</b></li>
+              <li><span class="hpp-dist-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.7 6.5-11a6.5 6.5 0 0 0-13 0C5.5 15.3 12 21 12 21Z"/><circle cx="12" cy="10" r="2.3"/></svg></span><div class="hpp-dist-main"><span>Pepper Falls</span><i class="hpp-dist-bar"><u style="width:100%"></u></i></div><b>7 km</b></li>
+              <li><span class="hpp-dist-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.7 6.5-11a6.5 6.5 0 0 0-13 0C5.5 15.3 12 21 12 21Z"/><circle cx="12" cy="10" r="2.3"/></svg></span><div class="hpp-dist-main"><span>Kodaikanal Lake and bus stand</span><i class="hpp-dist-bar"><u style="width:93%"></u></i></div><b>about 6.5 km</b></li>
             </ul>
-            
-            <div class="hpp-bridge">Want to see them all without driving the hill roads? <a href="#trip">Build your trip below.</a></div>
+            <a class="hpp-maplink" href="https://www.google.com/maps?q=10.277740478515625,77.4846420288086&z=17&hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-5.7 6.5-11a6.5 6.5 0 0 0-13 0C5.5 15.3 12 21 12 21Z"/><circle cx="12" cy="10" r="2.3"/></svg>Open in Google Maps<span aria-hidden="true">&rarr;</span></a>
+            <div class="hpp-bridge hpp-bridge--cta"><span class="hpp-bridge-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-4.5h10L19 11v5M3.5 16h17M7.5 16v2.5M16.5 16v2.5"/></svg></span><p>Want to see them all without driving the hill roads?</p><a href="#trip">Build your trip below &darr;</a></div>
           </div>
-          <div class="hpp-mapph" role="img" aria-label="Map coming soon"><b>Map coming soon</b><span>The exact location will appear here once the Google Maps link is added.</span></div>
+          <iframe class="hpp-map" title="Hide Away on Google Maps" src="https://www.google.com/maps?q=10.277740478515625,77.4846420288086&z=17&hl=en&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
       </div>
     </section>
@@ -281,7 +305,7 @@
 
         <div class="hpp-plan" aria-live="polite">
           <div><small>Your plan</small><b id="plan-text">2 bedrooms</b><small id="plan-hint">Cab and tour prices are quoted for your dates.</small></div>
-          <a href="#book">See estimate and book &rarr;</a>
+          <a data-wa href="#" target="_blank" rel="noopener">Book on WhatsApp &rarr;</a>
         </div>
       </div>
     </section>
@@ -291,9 +315,9 @@
       <div class="hpp-wrap">
         <header class="hpp-head hpp-rv"><span class="hpp-kicker">Sample plans</span><h2>Multi-Cottage Trip Plans for Hide Away</h2><p>Not sure what to add? Start with a plan and change it as you like. Shown for one cottage, before extras.</p></header>
         <div class="hpp-plans">
-          <article class="hpp-pl"><h3>Quiet Weekend</h3><p>2 nights, non-season, with a campfire</p><div class="hpp-pl-price">₹7,500 <small>estimate</small></div><button type="button" class="hpp-btn" data-plan="weekend">Use this plan</button></article>
-          <article class="hpp-pl"><h3>Friends and Family Trip</h3><p>2 nights, a Madurai pickup and a local sightseeing cab</p><div class="hpp-pl-price">₹12,300 <small>estimate</small></div><button type="button" class="hpp-btn" data-plan="family">Use this plan</button></article>
-          <article class="hpp-pl"><h3>Big Group Adventure</h3><p>The Friends and Family Trip, plus a jeep safari and a campfire</p><div class="hpp-pl-price">₹17,000 <small>estimate</small></div><button type="button" class="hpp-btn" data-plan="adventure">Use this plan</button></article>
+          <article class="hpp-pl hpp-pl--1"><div class="hpp-pl-top"><span class="hpp-pl-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></span><h3>Quiet Weekend</h3></div><p>2 nights, non-season, with a campfire</p><ul class="hpp-pl-inc"><li>2 nights stay</li><li>Campfire</li></ul><div class="hpp-pl-price"><small>Estimate from</small> ₹7,500</div><button type="button" class="hpp-btn" data-plan="weekend">Use this plan</button></article>
+          <article class="hpp-pl hpp-pl--2"><div class="hpp-pl-top"><span class="hpp-pl-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-4.5h10L19 11v5M3.5 16h17M7.5 16v2.5M16.5 16v2.5"/><circle cx="8" cy="12.5" r=".8"/><circle cx="16" cy="12.5" r=".8"/></svg></span><h3>Friends and Family Trip</h3></div><p>2 nights, a Madurai pickup and a local sightseeing cab</p><ul class="hpp-pl-inc"><li>2 nights stay</li><li>Madurai pickup</li><li>Local sightseeing cab</li></ul><div class="hpp-pl-price"><small>Estimate from</small> ₹12,300</div><button type="button" class="hpp-btn" data-plan="family">Use this plan</button></article>
+          <article class="hpp-pl hpp-pl--3"><div class="hpp-pl-top"><span class="hpp-pl-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7Z"/></svg></span><h3>Big Group Adventure</h3></div><p>The Friends and Family Trip, plus a jeep safari and a campfire</p><ul class="hpp-pl-inc"><li>2 nights stay</li><li>Madurai pickup</li><li>Local sightseeing cab</li><li>Jeep safari</li><li>Campfire</li></ul><div class="hpp-pl-price"><small>Estimate from</small> ₹17,000</div><button type="button" class="hpp-btn" data-plan="adventure">Use this plan</button></article>
         </div>
         <p class="hpp-fine">Plans are estimates. We confirm the final price for your dates.</p>
       </div>
@@ -306,7 +330,7 @@
         <div class="hpp-rules">
           <div class="hpp-rule"><h3>Times</h3><ul><li>Check-in 12 PM, check-out 10 AM.</li><li>Early check-in is free when available. Ask a day before you arrive.</li></ul></div>
           <div class="hpp-rule"><h3>Paying</h3><ul><li>Pay 30% to confirm. Pay the balance at check-in.</li><li>Bookings are non-refundable. If plans change, ask us to move your dates, or pass the booking to family or friends. Tell us as early as you can.</li></ul></div>
-          <div class="hpp-rule"><h3>Who can stay</h3><ul><li>The person booking must be 21 or older. Children are welcome.</li><li>Unmarried couples cannot stay.</li><li>No alcohol on the premises. No pets.</li><li>Illegal activity is not tolerated.</li></ul></div>
+          <div class="hpp-rule"><h3>Who can stay</h3><ul><li>The person booking must be 21 or older. Children are welcome.</li><li>Please look after the property and respect the neighbours.</li><li>Illegal activity is not tolerated.</li></ul></div>
           <div class="hpp-rule"><h3>Food and safety</h3><ul><li>Tell us before you arrive if you want homemade meals, and order them ahead.</li><li>You are responsible for your safety and belongings. Breaking these terms can end your stay without a refund.</li><li>If a tour you booked with us changes for operational reasons, we tell you before departure.</li></ul></div>
         </div>
         <ol class="hpp-steps" aria-label="How to book"><li>Send your dates</li><li>We check and quote</li><li>Pay 30% to hold your dates</li><li>Arrive from 12 PM</li></ol>
@@ -356,7 +380,7 @@
   <div class="hpp-bar" id="hpp-bar">
     <div class="hpp-bar-in">
       <div><small id="bar-label">Estimate, 1 night</small><b id="bar-total">₹3,000</b><small class="hpp-bar-plan" id="bar-plan"></small></div>
-      <a class="hpp-btn" href="#book">Book now</a>
+      <div class="hpp-bar-btns"><a class="hpp-btn" data-wa href="#" target="_blank" rel="noopener">Book on WhatsApp</a><a class="hpp-bar-call" href="tel:+917502345777" aria-label="Call +91 75023 45777"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></a></div>
     </div>
   </div>
 
@@ -375,6 +399,6 @@
   <script>window.HPP_PROPERTY = {"name":"Hide Away","units":4,"unitWord":"cottage","unitPlural":"cottages","whole":"","beds":2,"rate":{"off":3000,"peak":5000},"fire":1500,"guestFrom":4,"perUnitMax":7,"siteMax":28,"plans":{"weekend":{"nights":2,"season":"off","add":["campfire"],"name":"Quiet Weekend"},"family":{"nights":2,"season":"off","add":["cab-madurai","cab-local"],"name":"Friends and Family Trip"},"adventure":{"nights":2,"season":"off","add":["cab-madurai","cab-local","jeep","campfire"],"name":"Big Group Adventure"}}};</script>
   <script src="js/include.js"></script>
   <script src="js/main.js?v=lead4"></script>
-  <script src="js/property-page.js?v=1"></script>
+  <script src="js/property-page.js?v=3"></script>
 </body>
 </html>

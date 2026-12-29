@@ -233,3 +233,87 @@ Amenity differences that must show:
 
 ## 9. Approval gate
 Pages will be generated only after the user writes an explicit approval of this file.
+
+---
+
+# 10. Two more pages: Blue Heaven Cottage and Ryan Cottage (PROPOSED, waiting for approval)
+Source: `COTTAGES KODAIKANAL (4).xlsx`, sheets BLUE HEAVEN COTTAGE and RYAN COTTAGE. Same design, same 11-section flow as the approved page (section 3), same test-page rules (noindex, not linked, no lead form or GA).
+
+## 10.1 Keyword rule (keywords spread across pages, none competing)
+- Every page owns **its own property name** as the primary keyword (H1 and title start with it). No other page uses that name as a target.
+- Generic category terms stay with the category pages and are **not** the target of any property page: "3 bedroom cottage in kodaikanal", "4 bedroom cottage in kodaikanal", "cottages in kodaikanal", "villas in kodaikanal", "kodaikanal cottages near lake". Property pages say "3-bedroom stay" or "4-bedroom stay" only as a descriptor beside the name, never as the phrase "N bedroom cottage in kodaikanal".
+- Each page also owns one **place keyword** that no other page leads with:
+  - Blue Heaven Cottage: "MM Street" (town side, near the lake), "near Kodaikanal Lake", "Coaker's Walk".
+  - Ryan Cottage: "Panchayat Road, Attuvampatti", "Pepper Falls", "Pallangi Falls". (Stone Crest also sits on Panchayat Road, so Ryan leads with the name and Attuvampatti, and Stone Crest keeps its own wording.)
+- Headings below are unique across all 12 pages (name + a different angle each time).
+
+## 10.2 Property data from the sheet
+| | Blue Heaven Cottage | Ryan Cottage |
+|---|---|---|
+| Type | 4 bedrooms, 4 attached bathrooms, 1 living room | 3 bedrooms, 3 attached bathrooms, 1 living room |
+| Beds | King | Queen |
+| Guests | 8 to 12 | sheet says 6 to 12 (capacity) and 8 to 12 (standard and maximum) |
+| Best for | 4 couples, 4 families | 3 families, 3 couples, friends group |
+| Rate per night | Non-season Rs 10,000, peak Rs 16,000 | Non-season Rs 6,000, peak Rs 8,000 |
+| Extra bed / extra person | Rs 300 / Rs 500 | Rs 300 / Rs 300 |
+| Peak minimum | 2 nights | 2 nights |
+| Campfire | Rs 1,500 extra | Rs 1,500 extra |
+| Barbecue | yes | yes |
+| Food | **no** (like Tulips Villa; cook still available) | yes (homemade, notice not stated) |
+| Garden / play area | no / no | no / no |
+| Power backup, hot water, kettle, Wi-Fi, parking | yes | yes |
+| TV | in living room | in living room |
+| Room service, housekeeping, caretaker, cook, travel | yes | yes |
+| Pets, self-cooking kitchen, bathroom accessories | not available | not available |
+| Area | MM Street, Kodaikanal | Panchayat Road, Attuvampatti, Kodaikanal |
+| Lake and bus stand | 3.5 km | 4.5 km |
+| Near | Kurinji Andavar Temple 2.5 km, Kodaikanal Lake 3 km, Coaker's Walk 3 km | Pepper Falls 5 km, Pallangi Falls 3 km, Vilpatti Village View 4 km |
+| Map | link not yet sent (placeholder) | 10.2647717,77.48735 |
+| Photos | not yet sent (placeholders) | not yet sent (placeholders) |
+Booking unit: whole property for both. Plan names (new, not used elsewhere): Blue Heaven: "Town Break", "Lake and Walk Trip", "Coaker's Walk Escape"; Ryan: "Three-Family Weekend", "Falls and Village Trip", "Falls Explorer".
+
+## 10.3 Headings (12 per page, same slots as section 4)
+### 11. Blue Heaven Cottage
+1. H1: Blue Heaven Cottage, 4-Bedroom King-Bed Stay on MM Street, Kodaikanal
+2. About: A Four-Bedroom Cottage Close to the Lake and the Town
+3. Photos: Blue Heaven Cottage at a Glance
+4. Choose: Book Blue Heaven for Your Group
+5. Included: What Comes with Blue Heaven Cottage
+6. Location: Blue Heaven Cottage on MM Street
+7. Trip: The Lake, Coaker's Walk and Day Trips from Blue Heaven
+8. Plans: Trip Plans for Blue Heaven Cottage
+9. Rules: House Rules at Blue Heaven Cottage
+10. FAQ: Blue Heaven Cottage FAQs
+11. Final: Ask About Blue Heaven Cottage Dates
+12. Other stays: More Stays Besides Blue Heaven
+
+### 12. Ryan Cottage
+1. H1: Ryan Cottage, 3-Bedroom Stay on Panchayat Road, Attuvampatti
+2. About: A Three-Bedroom Cottage for Three Families or Couples
+3. Photos: Take a Look Inside Ryan Cottage
+4. Choose: Reserve the Whole of Ryan Cottage
+5. Included: Everything at Ryan Cottage
+6. Location: Ryan Cottage in Attuvampatti
+7. Trip: Falls and Village Views Near Ryan Cottage
+8. Plans: Ready-Made Plans for Ryan Cottage
+9. Rules: Ryan Cottage Stay Rules
+10. FAQ: Ryan Cottage, Your Questions Answered
+11. Final: Check Dates at Ryan Cottage
+12. Other stays: Other Cottages to Compare with Ryan Cottage
+
+## 10.4 Content uniqueness
+- Intro, about, location, trip and FAQ wording are written from each property's own facts (area, distances, rates, no-food for Blue Heaven, nearby sights), not copied from another page.
+- Blue Heaven FAQ extras: no food service but a cook is available; town-side location, 3 km from the lake; peak rate Rs 16,000. Ryan FAQ extras: falls and village view distances; 3 bedrooms for up to 12 guests.
+- Trip cards: Blue Heaven uses the lake / Coaker's Walk town tour; Ryan uses the falls and village-view day. Links use existing tour pages.
+
+## 10.5 Questions before building
+1. Ryan Cottage guests: sheet says "6 to 12" for room capacity but "8 to 12" for standard and maximum. Use 8 to 12 (as Stone Crest and Be Vista)? Or 6 to 12?
+2. Ryan Cottage food: sheet says yes but gives no notice time. Use "homemade food on request" without hours?
+3. Blue Heaven Google Maps link and photos for both pages: placeholders until you send them (same as before).
+4. Approve the headings in 10.3 and the keyword rule in 10.1?
+
+## 10.6 Approval gate
+The two pages will be built only after the user approves 10.1 to 10.5.
+
+## 10.7 Status: APPROVED and built
+User approved section 10 and chose **8 to 12 guests** for Ryan Cottage. Built as `test-property-blue-heaven-cottage.html` and `test-property-ryan-cottage.html` (generator: `property-pages-build/data.js`). Photos for both and the Blue Heaven map link are still placeholders. Netlify bundle now holds 12 pages.

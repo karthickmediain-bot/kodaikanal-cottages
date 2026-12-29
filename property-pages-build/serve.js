@@ -3,8 +3,8 @@ const http = require("http"), fs = require("fs"), path = require("path");
 const root = path.join(__dirname, "..");
 const port = +process.argv[2] || 8765;
 const mt = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "application/javascript", ".webp": "image/webp", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".ico": "image/x-icon", ".json": "application/json" };
-const pages = fs.readdirSync(root).filter((f) => /^test-property-.*\.html$/.test(f));
-const okPath = (p) => /^\/test-property-[a-z-]+\.html$/.test(p) || /^\/(css|js|partials|images)\//.test(p) || /^\/(favicon\.ico|favicon-32\.png|icon-192\.png|apple-touch-icon\.png)$/.test(p);
+const pages = fs.readdirSync(root).filter((f) => /^(test-property-.*|happy-points-cottages-kodaikanal)\.html$/.test(f));
+const okPath = (p) => /^\/(test-property-[a-z-]+|happy-points-cottages-kodaikanal)\.html$/.test(p) || /^\/(css|js|partials|images)\//.test(p) || /^\/(favicon\.ico|favicon-32\.png|icon-192\.png|apple-touch-icon\.png)$/.test(p);
 http.createServer((q, s) => {
   const p = decodeURIComponent(q.url.split("?")[0]);
   if (p === "/") {

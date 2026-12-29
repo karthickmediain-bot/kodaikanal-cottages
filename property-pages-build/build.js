@@ -9,8 +9,6 @@ const props = require("./data.js");
 
 const ROOT = path.join(__dirname, "..");
 const SITE = "https://www.cottageskodaikanal.com/";
-const PH = "images/placeholder-photo.svg";
-const PHW = "images/properties/placeholder-wide.svg";
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const rs = (n) => "₹" + n.toLocaleString("en-IN");
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -93,35 +91,7 @@ function facts(p, d) {
   return f.map((x) => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join("\n              ");
 }
 
-function mosaic(p, d) {
-  const t = (id, src, alt, w, h, extra) => `<button type="button" class="hpp-tile${extra ? " " + extra : ""}" data-open="${id}"><img src="${src}" alt="${esc(alt)}" width="${w}" height="${h}"${id === "front" ? ' fetchpriority="high"' : ""} />${id === "view-1" ? '<span class="hpp-more">See all photos</span>' : ""}</button>`;
-  return [
-    t("front", PHW, `${p.name} photo coming soon`, 1280, 582),
-    t("bedroom-1", PH, "Bedroom photo coming soon", 600, 750),
-    t("living-room", PH, "Living room photo coming soon", 600, 750),
-    t("bathroom", PH, "Bathroom photo coming soon", 600, 750),
-    t("view-1", PH, "View photo coming soon", 600, 750, "hpp-tile--views"),
-  ].join("\n              ");
-}
-
-function gallery(p, d) {
-  const tiles = [];
-  const tile = (g, capText, id, src, alt, w, h, extra) => tiles.push(`<button type="button" class="hpp-tile${extra ? " " + extra : ""}" data-g="${g}" data-cap="${esc(capText)}" data-id="${id}"><img src="${src}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" /><span class="hpp-cap">${esc(capText)}</span></button>`);
-  tile("outside", `${p.name} from outside`, "front", PHW, `${p.name} from outside, photo coming soon`, 1280, 582, "hpp-tile--wide");
-  const nb = Math.min(d.totalBeds, 4);
-  for (let i = 1; i <= nb; i++) tile("bedrooms", `Bedroom ${i}`, "bedroom-" + i, PH, `Bedroom ${i} at ${p.name}, photo coming soon`, 600, 750);
-  tile("living", "Living room", "living-room", PH, "Living room, photo coming soon", 600, 750);
-  tile("bathroom", "Attached bathroom", "bathroom", PH, "Attached bathroom, photo coming soon", 600, 750);
-  if (p.amen.garden) tile("garden", "Garden", "garden", PH, "Garden, photo coming soon", 600, 750);
-  for (let i = 1; i <= 2; i++) tile("views", `View from ${p.name}`, "view-" + i, PH, `View from ${p.name}, photo coming soon`, 600, 750, "hpp-tile--views");
-  const filters = [["all", "All"], ["outside", "Outside"], ["bedrooms", "Bedrooms"], ["living", "Living room"], ["bathroom", "Bathroom"]];
-  if (p.amen.garden) filters.push(["garden", "Garden"]);
-  filters.push(["views", "Views"]);
-  return {
-    buttons: filters.map((f) => `<button type="button" data-g="${f[0]}" aria-pressed="${f[0] === "all"}">${f[1]}</button>`).join("\n          "),
-    tiles: tiles.join("\n          "),
-  };
-}
+const { mosaic, gallery } = require("./gallery.js");
 
 function options(p, d) {
   const pick = (n, title, line) => `<button type="button" class="hpp-opt" data-pick="${n}" aria-pressed="${n === 1}">
@@ -134,12 +104,20 @@ function options(p, d) {
 }
 
 function goodToKnow(p) {
-  const extra = p.extra === p.extraBed ? `An extra bed or extra person is ${rs(p.extra)}.` : `An extra person is ${rs(p.extra)}. An extra bed is ${rs(p.extraBed)}.`;
-  const fire = p.fire && p.bbq ? `A campfire is ${rs(p.fire)} extra. Barbecue is available.` : !p.fire && p.bbq ? "There is no campfire. Barbecue is available." : p.fire ? `A campfire is ${rs(p.fire)} extra.` : "There is no campfire or barbecue at this stay.";
-  return `<li>Rates are per night and cover the stay only.</li>
-            <li>Peak season needs at least 2 nights.</li>
-            <li>${extra}</li>
-            <li>${fire}</li>`;
+  const ic = (d) => `<span class="hpp-gk-i"><svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg></span>`;
+  const item = (icon, title, text) => `<li>${ic(icon)}<div><b>${title}</b><span>${text}</span></div></li>`;
+  const extraT = p.extra === p.extraBed ? `<em>${rs(p.extra)}</em> for an extra bed or an extra person.` : `Extra person <em>${rs(p.extra)}</em>. Extra bed <em>${rs(p.extraBed)}</em>.`;
+  let fireTitle, fireText;
+  if (p.fire && p.bbq) { fireTitle = "Campfire and barbecue"; fireText = `Campfire is <em>${rs(p.fire)}</em> extra. Barbecue is available.`; }
+  else if (p.bbq) { fireTitle = "No campfire"; fireText = "Barbecue is available."; }
+  else if (p.fire) { fireTitle = "Campfire"; fireText = `Campfire is <em>${rs(p.fire)}</em> extra.`; }
+  else { fireTitle = "No campfire or barbecue"; fireText = "There is no campfire or barbecue at this stay."; }
+  return [
+    item('<path d="M3.5 12.5 12 4h7.5v7.5L11 20Z"/><circle cx="15.5" cy="8.5" r="1.2"/>', "Rates per night", "Rates are per night and cover the stay only."),
+    item('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>', "Peak season", "Peak season needs at least <em>2 nights</em>."),
+    item('<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 15h18M6 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/>', "Extra bed or person", extraT),
+    item('<path d="M12 3c1 3.5 5 5 5 9.5a5 5 0 0 1-10 0c0-2 1-3.2 2-4 .2 1.3.8 2 1.6 2.3C10.2 8 10.8 5.5 12 3Z"/>', fireTitle, fireText),
+  ].join("\n            ");
 }
 
 function included(p, d) {
@@ -163,7 +141,8 @@ function included(p, d) {
   if (a.food) fire.push(li("food", "Homemade food (order ahead)"));
   if (p.fire) fire.push(li("fire", `Campfire ${rs(p.fire)}`));
   if (p.bbq) fire.push(li("grill", "Barbecue available"));
-  const box = (title, items) => (items.length ? `<div class="hpp-incl-box"><h3>${title}</h3><ul class="hpp-list">\n            ${items.join("")}</ul></div>` : "");
+  const BI = {"home":"<path d=\"M4 11 12 4l8 7M6 10v9h12v-9M10 19v-5h4v5\"/>","care":"<path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z\"/>","fire":"<path d=\"M12 3c1 3.5 5 5 5 9.5a5 5 0 0 1-10 0c0-2 1-3.2 2-4 .2 1.3.8 2 1.6 2.3C10.2 8 10.8 5.5 12 3Z\"/>"};
+  const box = (title, items, k) => (items.length ? `<div class="hpp-incl-box"><div class="hpp-incl-head"><span class="hpp-incl-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${BI[k]}</svg></span><h3>${title}</h3><span class="hpp-incl-n">${items.length}</span></div><ul class="hpp-list">\n            ${items.join("")}</ul></div>` : "");
   const no = ["A self-cooking kitchen"];
   if (!a.garden && !a.play) no.push("A garden or a children's play area");
   else if (a.garden && !a.play) no.push("A children's play area");
@@ -173,23 +152,26 @@ function included(p, d) {
   if (!a.roomservice) no.push("Room service");
   if (!p.fire) no.push("A campfire");
   if (!p.bbq) no.push("A barbecue");
-  no.push("Bathroom accessories", "Pets");
+  no.push("Bathroom accessories");
   return `<div class="hpp-incl">
-          ${box("Inside", inside)}
-          ${box("Looked after", care)}
-          ${box("Food and fire", fire)}
+          ${box("Inside", inside, "home")}
+          ${box("Looked after", care, "care")}
+          ${box("Food and fire", fire, "fire")}
         </div>
-        <div class="hpp-no"><h3>Not available</h3><ul>${no.map((x) => `<li>${x}</li>`).join("")}</ul></div>
-        ${p.fire ? `<div class="hpp-quick"><button type="button" class="hpp-add" data-add="campfire" data-label="Campfire" data-price="${p.fire}" aria-pressed="false">+ Add campfire ${rs(p.fire)}</button><span class="hpp-fine" style="margin:0">Added to your estimate and your WhatsApp message.</span></div>` : ""}`;
+        <div class="hpp-no hpp-no--x"><h3>Not available at this stay</h3><ul>${no.map((x) => `<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>${x}</li>`).join("")}</ul></div>
+        ${p.fire ? `<div class="hpp-quick hpp-quick--promo"><span class="hpp-quick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c1 3.5 5 5 5 9.5a5 5 0 0 1-10 0c0-2 1-3.2 2-4 .2 1.3.8 2 1.6 2.3C10.2 8 10.8 5.5 12 3Z"/></svg></span><div class="hpp-quick-txt"><b>Make the evening special</b><span>Add a campfire. It is added to your estimate and your WhatsApp message.</span></div><button type="button" class="hpp-add" data-add="campfire" data-label="Campfire" data-price="${p.fire}" aria-pressed="false">+ Add campfire ${rs(p.fire)}</button></div>` : ""}`;
 }
 
 function location(p) {
-  const rows = p.places.map((x) => `<li><span>${x[0]}</span><b>${x[1]} km</b></li>`);
+  const PIN = "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 21s6.5-5.7 6.5-11a6.5 6.5 0 0 0-13 0C5.5 15.3 12 21 12 21Z\"/><circle cx=\"12\" cy=\"10\" r=\"2.3\"/></svg>";
+  const list = p.places.map((x) => ({ n: x[0], km: x[1], t: x[1] + " km" }));
   const hasLake = p.places.some((x) => /Lake/.test(x[0]));
-  if (!hasLake) rows.push(`<li><span>Kodaikanal Lake and bus stand</span><b>about ${p.lakeKm} km</b></li>`);
-  else if (p.id === "zill-breeze") rows.push(`<li><span>Bus stand</span><b>about ${p.lakeKm} km</b></li>`);
+  if (!hasLake) list.push({ n: "Kodaikanal Lake and bus stand", km: +p.lakeKm, t: "about " + p.lakeKm + " km" });
+  else if (p.id === "zill-breeze" || p.busRow) list.push({ n: "Bus stand", km: +p.lakeKm, t: "about " + p.lakeKm + " km" });
+  const maxKm = Math.max.apply(null, list.map((x) => x.km));
+  const rows = list.map((x) => `<li><span class="hpp-dist-ico">${PIN}</span><div class="hpp-dist-main"><span>${x.n}</span><i class="hpp-dist-bar"><u style="width:${Math.max(10, Math.round((x.km / maxKm) * 100))}%"></u></i></div><b>${x.t}</b></li>`);
   const map = p.mapQ
-    ? `<p><a class="hpp-link" href="https://www.google.com/maps?q=${p.mapQ}&z=17&hl=en" target="_blank" rel="noopener">Open in Google Maps &rarr;</a></p>`
+    ? `<a class="hpp-maplink" href="https://www.google.com/maps?q=${p.mapQ}&z=17&hl=en" target="_blank" rel="noopener">${PIN}Open in Google Maps<span aria-hidden="true">&rarr;</span></a>`
     : "";
   const frame = p.mapQ
     ? `<iframe class="hpp-map" title="${esc(p.name)} on Google Maps" src="https://www.google.com/maps?q=${p.mapQ}&z=17&hl=en&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`
@@ -199,7 +181,7 @@ function location(p) {
               ${rows.join("\n              ")}
             </ul>
             ${map}
-            <div class="hpp-bridge">Want to see them all without driving the hill roads? <a href="#trip">Build your trip below.</a></div>
+            <div class="hpp-bridge hpp-bridge--cta"><span class="hpp-bridge-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16V11l2-4.5h10L19 11v5M3.5 16h17M7.5 16v2.5M16.5 16v2.5"/></svg></span><p>Want to see them all without driving the hill roads?</p><a href="#trip">Build your trip below &darr;</a></div>
           </div>
           ${frame}`;
 }
@@ -251,7 +233,17 @@ function plans(p) {
     family: { nights: 2, season: "off", add: ["cab-madurai", "cab-local"], price: stay2 + A.cabM + A.cabL, desc: "2 nights, a Madurai pickup and a local sightseeing cab", name: p.planNames[1] },
     adventure: { nights: 2, season: "off", add: ["cab-madurai", "cab-local", "jeep"].concat(hasFire ? ["campfire"] : []), price: stay2 + A.cabM + A.cabL + A.jeep + (hasFire ? p.fire : 0), desc: `The ${p.planNames[1]}, plus a jeep safari${hasFire ? " and a campfire" : ""}`, name: p.planNames[2] },
   };
-  const html = Object.keys(list).map((k) => `<article class="hpp-pl"><h3>${list[k].name}</h3><p>${list[k].desc}</p><div class="hpp-pl-price">${rs(list[k].price)} <small>estimate</small></div><button type="button" class="hpp-btn" data-plan="${k}">Use this plan</button></article>`).join("\n          ");
+  const CH = { campfire: "Campfire", "cab-madurai": "Madurai pickup", "cab-local": "Local sightseeing cab", jeep: "Jeep safari" };
+  const TIER_ICON = [
+    "<path d=\"M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z\"/>",
+    "<path d=\"M5 16V11l2-4.5h10L19 11v5M3.5 16h17M7.5 16v2.5M16.5 16v2.5\"/><circle cx=\"8\" cy=\"12.5\" r=\".8\"/><circle cx=\"16\" cy=\"12.5\" r=\".8\"/>",
+    "<path d=\"m12 3 2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5 6.6 19.5l1.2-6L3.3 9.3l6.1-.7Z\"/>",
+  ];
+  const html = Object.keys(list).map((k, i) => {
+    const l = list[k];
+    const chips = ["2 nights stay"].concat(l.add.map((x) => CH[x])).map((c) => `<li>${c}</li>`).join("");
+    return `<article class="hpp-pl hpp-pl--${i + 1}"><div class="hpp-pl-top"><span class="hpp-pl-ico"><svg viewBox="0 0 24 24" aria-hidden="true">${TIER_ICON[i]}</svg></span><h3>${l.name}</h3></div><p>${l.desc}</p><ul class="hpp-pl-inc">${chips}</ul><div class="hpp-pl-price"><small>Estimate from</small> ${rs(l.price)}</div><button type="button" class="hpp-btn" data-plan="${k}">Use this plan</button></article>`;
+  }).join("\n          ");
   const cfg = {};
   Object.keys(list).forEach((k) => (cfg[k] = { nights: list[k].nights, season: list[k].season, add: list[k].add, name: list[k].name }));
   return { html, cfg };
@@ -261,7 +253,7 @@ function faq(p, d) {
   const a = p.amen;
   const priceA = d.multi
     ? `${rs(p.rate.off)} outside peak season and ${rs(p.rate.peak)} in peak season, per ${p.unitWord}. The rate covers the stay only.`
-    : `${rs(p.rate.off)} outside peak season and ${rs(p.rate.peak)} in peak season for the whole ${p.unitWord}. The rate covers the stay only. An extra person is ${rs(p.extra)}.`;
+    : `${p.name} is ${rs(p.rate.off)} outside peak season and ${rs(p.rate.peak)} in peak season for the whole ${p.unitWord}. The rate covers the stay only. An extra person is ${rs(p.extra)}.`;
   const guestsA = d.multi
     ? `${p.optGuests[0].replace("guests", "").trim().replace("to", "to")} guests in each ${p.unitWord}. ${cap(WORD[p.units])} ${d.unitPlural} together take ${p.optGuests[p.units - 1].replace("Up to ", "up to ")}.`
     : `${cap(p.name)} suits ${p.optGuests[0]}.`;
@@ -271,7 +263,7 @@ function faq(p, d) {
     ? `Meals are not provided at ${p.name}, but a cook is available on the property. There is no self-cooking kitchen.`
     : `No. Meals are not provided at ${p.name}, and there is no self-cooking kitchen. Plan your meals in town.`;
   const hasLake = p.places.some((x) => /Lake/.test(x[0]));
-  const lakeA = p.id === "zill-breeze" ? "The lake is about 2 km away. The bus stand is about 3.3 km away." : `About ${p.lakeKm} km from the lake and the bus stand, on a good road.`;
+  const lakeA = p.lakeFaq ? p.lakeFaq : p.id === "zill-breeze" ? "The lake is about 2 km away. The bus stand is about 3.3 km away." : `About ${p.lakeKm} km from the lake and the bus stand, on a good road.`;
   const items = [
     [d.multi ? `How much does a ${p.unitWord} cost per night?` : `How much does ${p.name} cost per night?`, priceA],
     [d.multi ? `How many guests fit in a ${p.unitWord}?` : "How many guests can stay?", guestsA.replace(/^(\d+) to (\d+) guests guests/, "$1 to $2 guests")],
@@ -297,7 +289,7 @@ function rules(p, d) {
   return `<div class="hpp-rules">
           <div class="hpp-rule"><h3>Times</h3><ul><li>Check-in 12 PM, check-out 10 AM.</li><li>Early check-in is free when available. Ask a day before you arrive.</li></ul></div>
           <div class="hpp-rule"><h3>Paying</h3><ul><li>Pay 30% to confirm. Pay the balance at check-in.</li><li>Bookings are non-refundable. If plans change, ask us to move your dates, or pass the booking to family or friends. Tell us as early as you can.</li></ul></div>
-          <div class="hpp-rule"><h3>Who can stay</h3><ul><li>The person booking must be 21 or older. Children are welcome.</li><li>Unmarried couples cannot stay.</li><li>No alcohol on the premises. No pets.</li><li>Illegal activity is not tolerated.</li></ul></div>
+          <div class="hpp-rule"><h3>Who can stay</h3><ul><li>The person booking must be 21 or older. Children are welcome.</li><li>Please look after the property and respect the neighbours.</li><li>Illegal activity is not tolerated.</li></ul></div>
           <div class="hpp-rule"><h3>Food and safety</h3><ul><li>${foodLine}</li><li>You are responsible for your safety and belongings. Breaking these terms can end your stay without a refund.</li><li>If a tour you booked with us changes for operational reasons, we tell you before departure.</li></ul></div>
         </div>
         <ol class="hpp-steps" aria-label="How to book"><li>Send your dates</li><li>We check and quote</li><li>Pay 30% to hold your dates</li><li>Arrive from 12 PM</li></ol>`;
@@ -344,8 +336,8 @@ function build(p) {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css?v=hdr15" />
-  <link rel="stylesheet" href="css/happy-points.css?v=23" />
-  <link rel="stylesheet" href="css/property-pages.css?v=1" />
+  <link rel="stylesheet" href="css/happy-points.css?v=25" />
+  <link rel="stylesheet" href="css/property-pages.css?v=22" />
   <script>document.documentElement.className += " hpp-js";</script>
 </head>
 <body class="hpp-page">
@@ -390,39 +382,56 @@ function build(p) {
               <div><h2>${esc(p.name)}</h2><p class="hpp-card-note">${cardNote}</p></div>
               <p class="hpp-price-line"><b>&#8377;${p.rate.off.toLocaleString("en-IN")}</b><span>/ night</span></p>
             </div>
-            <form class="hpp-form" id="hpp-form" novalidate aria-label="Check availability at ${esc(p.name)}">
-              <div class="hpp-joined">
-                <div class="hpp-field"><label for="hpp-in">Check in</label><input type="date" id="hpp-in" data-field="check_in" required /></div>
-                <div class="hpp-field"><label for="hpp-out">Check out</label><input type="date" id="hpp-out" data-field="check_out" required /></div>
-                <div class="hpp-field"><label for="hpp-cot">${cotLabel}</label>
-                  <select id="hpp-cot">${cotOptions}</select>
-                  <input type="hidden" id="hpp-cot-text" data-field="cottage" value="${d.multi ? "1 " + p.unitWord : p.whole}" /></div>
-                <div class="hpp-field"><label for="hpp-guests">Guests</label><select id="hpp-guests" data-field="guests"></select></div>
-              </div>
-              <div class="hpp-policy">
-                <h3>Rates and payment</h3>
-                <div class="hpp-field"><span class="hpp-vh" id="hpp-season-l">Season</span>
+            <form class="hpp-form hpp-form--steps" id="hpp-form" novalidate aria-label="Check availability at ${esc(p.name)}">
+              <fieldset class="hpp-step">
+                <legend class="hpp-step-h"><span class="hpp-step-n">1</span>Pick your dates</legend>
+                <div class="hpp-joined">
+                  <div class="hpp-field"><label for="hpp-in">Check in</label><input type="date" id="hpp-in" data-field="check_in" required /></div>
+                  <div class="hpp-field"><label for="hpp-out">Check out</label><input type="date" id="hpp-out" data-field="check_out" required /></div>
+                </div>
+              </fieldset>
+              <fieldset class="hpp-step">
+                <legend class="hpp-step-h"><span class="hpp-step-n">2</span>Choose your stay</legend>
+                <div class="hpp-joined">
+                  <div class="hpp-field"><label for="hpp-cot">${cotLabel}</label>
+                    <select id="hpp-cot"${d.multi ? "" : " disabled"}>${cotOptions}</select>
+                    <input type="hidden" id="hpp-cot-text" data-field="cottage" value="${d.multi ? "1 " + p.unitWord : p.whole}" /></div>
+                  <div class="hpp-field"><label for="hpp-guests">Guests</label><select id="hpp-guests" data-field="guests"></select></div>
+                </div>
+                <div class="hpp-field"><span class="hpp-step-l" id="hpp-season-l">Season</span>
                   <div class="hpp-seg" role="group" aria-labelledby="hpp-season-l">
-                    <button type="button" data-season="off" aria-pressed="true">Non-season &#8377;${p.rate.off.toLocaleString("en-IN")}</button>
-                    <button type="button" data-season="peak" aria-pressed="false">Peak season &#8377;${p.rate.peak.toLocaleString("en-IN")}</button>
+                    <button type="button" data-season="off" aria-pressed="true">Non-season<b>&#8377;${p.rate.off.toLocaleString("en-IN")}</b></button>
+                    <button type="button" data-season="peak" aria-pressed="false">Peak season<b>&#8377;${p.rate.peak.toLocaleString("en-IN")}</b></button>
                   </div></div>
                 ${fireField}
-                <p class="hpp-pol-line">30% advance holds your dates. Balance at check-in. No refunds, but you can reschedule or transfer.</p>
+              </fieldset>
+              <div class="hpp-step hpp-step--last">
+                <h3 class="hpp-step-h"><span class="hpp-step-n">3</span>Your estimate</h3>
+                <div class="hpp-est" aria-live="polite">
+                  <div class="hpp-est-top"><small id="est-label">Estimate, 1 night</small><b id="est-total">${rs(p.rate.off)}</b></div>
+                  <p class="hpp-est-line" id="est-adv">Advance to confirm (30%): ${rs(Math.round(p.rate.off * 0.3))}. Balance at check-in.</p>
+                  <p class="hpp-est-line" id="est-add" hidden></p>
+                  <p class="hpp-warn" id="est-warn" hidden></p>
+                </div>
+                <div class="hpp-field hpp-phone"><label for="hpp-phone">Your mobile number</label><input type="tel" id="hpp-phone" data-field="phone" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" required /></div>
+                <input type="hidden" id="hpp-msg" data-field="message" />
+                <p class="hpp-err" id="hpp-err" role="alert"></p>
+                <button type="submit" class="hpp-btn hpp-btn-dark hpp-btn-block"><svg class="hpp-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3.5c-4.7 0-8.5 3.8-8.5 8.5 0 1.5.4 2.9 1.1 4.2L3.5 20.5l4.5-1.1c1.2.6 2.6 1 4 1 4.7 0 8.5-3.8 8.5-8.5S16.7 3.5 12 3.5Z"/></svg>Check availability on WhatsApp</button>
+                <p class="hpp-reassure">No payment now. The team confirms the final price for your dates.</p>
               </div>
-              <div class="hpp-field"><label for="hpp-phone">Mobile number (optional)</label><input type="tel" id="hpp-phone" data-field="phone" inputmode="tel" autocomplete="tel" placeholder="So we can call if WhatsApp fails" /></div>
-              <input type="hidden" id="hpp-msg" data-field="message" />
-              <div class="hpp-est" aria-live="polite">
-                <div class="hpp-est-top"><small id="est-label">Estimate, 1 night</small><b id="est-total">${rs(p.rate.off)}</b></div>
-                <p class="hpp-est-line" id="est-adv">Advance to confirm (30%): ${rs(Math.round(p.rate.off * 0.3))}. Balance at check-in.</p>
-                <p class="hpp-est-line" id="est-add" hidden></p>
-                <p class="hpp-warn" id="est-warn" hidden></p>
-              </div>
-              <p class="hpp-err" id="hpp-err" role="alert"></p>
-              <button type="submit" class="hpp-btn hpp-btn-dark hpp-btn-block"><svg class="hpp-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3.5c-4.7 0-8.5 3.8-8.5 8.5 0 1.5.4 2.9 1.1 4.2L3.5 20.5l4.5-1.1c1.2.6 2.6 1 4 1 4.7 0 8.5-3.8 8.5-8.5S16.7 3.5 12 3.5Z"/></svg>Check availability on WhatsApp</button>
-              <p class="hpp-reassure">No payment now. The team confirms the final price for your dates.</p>
-              <div class="hpp-time"><svg class="hpp-i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><p>Check-in 12 PM &middot; Check-out 10 AM. Early check-in is free, subject to availability.</p></div>
-              <div class="hpp-chips" aria-label="Booking rules">
-                <span class="hpp-chip">Booker 21+</span><span class="hpp-chip hpp-chip--ok">Children welcome</span><span class="hpp-chip">No alcohol</span><span class="hpp-chip">No pets</span><span class="hpp-chip">No unmarried couples</span>
+              <div class="hpp-know">
+                <h3 class="hpp-know-h">Before you book</h3>
+                <ul class="hpp-kbf">
+                  <li><svg class="hpp-i" aria-hidden="true" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2.5"/><path d="M3.5 10h17M7 15h3"/></svg><div><b>Pay 30% to hold</b><span>Balance at check-in</span></div></li>
+                  <li><svg class="hpp-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18.5 3v4h-4M5.5 21v-4h4"/></svg><div><b>Reschedule or transfer</b><span>No refunds</span></div></li>
+                  <li><svg class="hpp-i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><b>Check-in 12 PM</b><span>Early check-in is free, subject to availability</span></div></li>
+                  <li><svg class="hpp-i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><b>Check-out 10 AM</b></div></li>
+                </ul>
+                <ul class="hpp-kbr" aria-label="Booking rules">
+                  <li class="hpp-kbr-ok"><svg class="hpp-i" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Children welcome</li>
+                  <li><svg class="hpp-i" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.5 3.5-5.5 7-5.5s6.2 2 7 5.5"/></svg>Booker must be 21+</li>
+                  ${[p.amen.parking ? "Parking on site" : null, p.amen.caretaker ? "Caretaker on site" : "Housekeeping included", p.amen.wifi ? "Wi-Fi included" : null].filter(Boolean).map((t) => `<li class="hpp-kbr-ok"><svg class="hpp-i" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>${t}</li>`).join("\n                  ")}
+                </ul>
               </div>
             </form>
           </div>
@@ -434,7 +443,7 @@ function build(p) {
     <!-- 2. PHOTOS -->
     <section class="hpp-sec hpp-sec--alt" id="photos">
       <div class="hpp-wrap">
-        <header class="hpp-head hpp-rv"><span class="hpp-kicker">Photos</span><h2>${esc(h.photos)}</h2><p>Photos of ${esc(p.name)} are on their way. These placeholders show where each shot will appear.</p></header>
+        <header class="hpp-head hpp-rv"><span class="hpp-kicker">Photos</span><h2>${esc(h.photos)}</h2><p>${g.allReal ? `A look around ${esc(p.name)}: the rooms, the views and the space outside.` : `Some photos of ${esc(p.name)} are still on their way. Placeholders show where each shot will appear.`}</p></header>
         <div class="hpp-filters" id="hpp-filters" role="group" aria-label="Filter photos">
           ${g.buttons}
         </div>
@@ -453,13 +462,13 @@ function build(p) {
         <div class="hpp-opts${optsClass}" role="group" aria-label="${d.multi ? "Number of " + d.unitPlural : "Your stay"}">
           ${options(p, d)}
         </div>
-        <div class="hpp-good">
+        <div class="hpp-good hpp-good--cards">
           <strong>Good to know</strong>
           <ul>
             ${goodToKnow(p)}
           </ul>
         </div>
-        <p class="hpp-gallery-cta"><a class="hpp-btn" href="#book">See my estimate and check availability</a></p>
+        <p class="hpp-gallery-cta hpp-gallery-cta--two"><a class="hpp-btn hpp-btn-wa" data-wa href="#" target="_blank" rel="noopener">Check availability on WhatsApp</a><a class="hpp-btn hpp-btn-line" href="tel:+917502345777">Call +91 75023 45777</a></p>
       </div>
     </section>
 
@@ -496,7 +505,7 @@ function build(p) {
 
         <div class="hpp-plan" aria-live="polite">
           <div><small>Your plan</small><b id="plan-text">${d.beds} bedrooms</b><small id="plan-hint">Cab and tour prices are quoted for your dates.</small></div>
-          <a href="#book">See estimate and book &rarr;</a>
+          <a data-wa href="#" target="_blank" rel="noopener">Book on WhatsApp &rarr;</a>
         </div>
       </div>
     </section>
@@ -553,7 +562,7 @@ function build(p) {
   <div class="hpp-bar" id="hpp-bar">
     <div class="hpp-bar-in">
       <div><small id="bar-label">Estimate, 1 night</small><b id="bar-total">${rs(p.rate.off)}</b><small class="hpp-bar-plan" id="bar-plan"></small></div>
-      <a class="hpp-btn" href="#book">Book now</a>
+      <div class="hpp-bar-btns"><a class="hpp-btn" data-wa href="#" target="_blank" rel="noopener">Book on WhatsApp</a><a class="hpp-bar-call" href="tel:+917502345777" aria-label="Call +91 75023 45777"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg></a></div>
     </div>
   </div>
 
@@ -572,7 +581,7 @@ function build(p) {
   <script>window.HPP_PROPERTY = ${JSON.stringify(cfg)};</script>
   <script src="js/include.js"></script>
   <script src="js/main.js?v=lead4"></script>
-  <script src="js/property-page.js?v=1"></script>
+  <script src="js/property-page.js?v=3"></script>
 </body>
 </html>
 `;

@@ -1,0 +1,758 @@
+{
+ "apollo": [
+  {
+   "k": "front",
+   "name": "front",
+   "w": 1600,
+   "h": 900
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-1",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-2",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-3",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-4",
+   "w": 562,
+   "h": 1000
+  },
+  {
+   "k": "garden",
+   "name": "garden-1",
+   "w": 562,
+   "h": 1000
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-5",
+   "w": 562,
+   "h": 1000
+  },
+  {
+   "k": "living",
+   "name": "living-1",
+   "w": 562,
+   "h": 1000
+  },
+  {
+   "k": "living",
+   "name": "living-2",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "bathroom",
+   "name": "bathroom-1",
+   "w": 562,
+   "h": 1000
+  }
+ ],
+ "be-vista": [
+  {
+   "k": "front",
+   "name": "front",
+   "w": 716,
+   "h": 484
+  },
+  {
+   "k": "front",
+   "name": "outside-2",
+   "w": 1000,
+   "h": 750
+  },
+  {
+   "k": "front",
+   "name": "outside-3",
+   "w": 716,
+   "h": 804
+  },
+  {
+   "k": "front",
+   "name": "outside-4",
+   "w": 750,
+   "h": 1000
+  },
+  {
+   "k": "balcony",
+   "name": "balcony-1",
+   "w": 1000,
+   "h": 750
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-1",
+   "w": 1000,
+   "h": 750
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-2",
+   "w": 1000,
+   "h": 750
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-3",
+   "w": 1000,
+   "h": 750
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-4",
+   "w": 1000,
+   "h": 750
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-5",
+   "w": 1000,
+   "h": 750
+  },
+  {
+   "k": "garden",
+   "name": "garden-1",
+   "w": 1000,
+   "h": 750
+  },
+  {
+   "k": "garden",
+   "name": "garden-2",
+   "w": 1000,
+   "h": 750
+  },
+  {
+   "k": "garden",
+   "name": "garden-3",
+   "w": 750,
+   "h": 1000
+  },
+  {
+   "k": "garden",
+   "name": "garden-4",
+   "w": 1000,
+   "h": 750
+  },
+  {
+   "k": "living",
+   "name": "living-1",
+   "w": 750,
+   "h": 1000
+  },
+  {
+   "k": "living",
+   "name": "living-2",
+   "w": 1000,
+   "h": 750
+  },
+  {
+   "k": "bathroom",
+   "name": "bathroom-1",
+   "w": 1000,
+   "h": 750
+  },
+  {
+   "k": "bathroom",
+   "name": "bathroom-2",
+   "w": 1000,
+   "h": 750
+  },
+  {
+   "k": "bathroom",
+   "name": "bathroom-3",
+   "w": 1000,
+   "h": 750
+  },
+  {
+   "k": "bathroom",
+   "name": "bathroom-4",
+   "w": 1000,
+   "h": 750
+  }
+ ],
+ "glad-stone": [
+  {
+   "k": "front",
+   "name": "front",
+   "w": 1600,
+   "h": 720
+  },
+  {
+   "k": "front",
+   "name": "outside-2",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-1",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-2",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-3",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-4",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "living",
+   "name": "living-1",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "living",
+   "name": "living-2",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "living",
+   "name": "living-3",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "living",
+   "name": "living-4",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "bathroom",
+   "name": "bathroom-1",
+   "w": 450,
+   "h": 1000
+  },
+  {
+   "k": "bathroom",
+   "name": "bathroom-2",
+   "w": 450,
+   "h": 1000
+  },
+  {
+   "k": "view",
+   "name": "view-1",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "view",
+   "name": "view-2",
+   "w": 1000,
+   "h": 450
+  }
+ ],
+ "hide-away": [
+  {
+   "k": "front",
+   "name": "front",
+   "w": 1600,
+   "h": 720
+  },
+  {
+   "k": "front",
+   "name": "outside-2",
+   "w": 1000,
+   "h": 456
+  },
+  {
+   "k": "front",
+   "name": "outside-3",
+   "w": 816,
+   "h": 1000
+  },
+  {
+   "k": "front",
+   "name": "outside-4",
+   "w": 718,
+   "h": 1000
+  },
+  {
+   "k": "front",
+   "name": "outside-5",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "front",
+   "name": "outside-6",
+   "w": 1000,
+   "h": 456
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-1",
+   "w": 1000,
+   "h": 456
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-2",
+   "w": 1000,
+   "h": 456
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-3",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-4",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-5",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-6",
+   "w": 450,
+   "h": 1000
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-7",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-8",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-9",
+   "w": 456,
+   "h": 1000
+  },
+  {
+   "k": "campfire",
+   "name": "campfire-1",
+   "w": 750,
+   "h": 1000
+  },
+  {
+   "k": "living",
+   "name": "living-1",
+   "w": 1000,
+   "h": 456
+  },
+  {
+   "k": "living",
+   "name": "living-2",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "bathroom",
+   "name": "bathroom-1",
+   "w": 1000,
+   "h": 750
+  }
+ ],
+ "jk-cottage": [
+  {
+   "k": "front",
+   "name": "front",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "front",
+   "name": "outside-2",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "front",
+   "name": "outside-3",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-1",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-2",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-3",
+   "w": 562,
+   "h": 1000
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-4",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "living",
+   "name": "living-1",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "living",
+   "name": "living-2",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "bathroom",
+   "name": "bathroom-1",
+   "w": 562,
+   "h": 1000
+  }
+ ],
+ "stone-crest": [
+  {
+   "k": "front",
+   "name": "front",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "front",
+   "name": "outside-2",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-1",
+   "w": 450,
+   "h": 1000
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-2",
+   "w": 450,
+   "h": 1000
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-3",
+   "w": 450,
+   "h": 1000
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-4",
+   "w": 450,
+   "h": 1000
+  },
+  {
+   "k": "living",
+   "name": "living-1",
+   "w": 450,
+   "h": 1000
+  },
+  {
+   "k": "living",
+   "name": "living-2",
+   "w": 450,
+   "h": 1000
+  },
+  {
+   "k": "bathroom",
+   "name": "bathroom-1",
+   "w": 896,
+   "h": 1000
+  },
+  {
+   "k": "view",
+   "name": "view-1",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "view",
+   "name": "view-2",
+   "w": 1000,
+   "h": 450
+  }
+ ],
+ "tulips-villa": [
+  {
+   "k": "front",
+   "name": "front",
+   "w": 1600,
+   "h": 900
+  },
+  {
+   "k": "front",
+   "name": "outside-2",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "balcony",
+   "name": "balcony-1",
+   "w": 1000,
+   "h": 750
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-1",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-2",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-3",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-4",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-5",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-6",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "dining",
+   "name": "dining-1",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "dining",
+   "name": "dining-2",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "dining",
+   "name": "dining-3",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "living",
+   "name": "living-1",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "living",
+   "name": "living-2",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "pool",
+   "name": "pool-1",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "pool",
+   "name": "pool-2",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "view",
+   "name": "view-1",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "bathroom",
+   "name": "bathroom-1",
+   "w": 562,
+   "h": 1000
+  }
+ ],
+ "vacation-villa": [
+  {
+   "k": "front",
+   "name": "front",
+   "w": 1600,
+   "h": 900
+  },
+  {
+   "k": "front",
+   "name": "outside-2",
+   "w": 750,
+   "h": 1000
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-1",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-2",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-3",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-4",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "dining",
+   "name": "dining-1",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "living",
+   "name": "living-1",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "living",
+   "name": "living-2",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "living",
+   "name": "living-3",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "bathroom",
+   "name": "bathroom-1",
+   "w": 748,
+   "h": 1000
+  },
+  {
+   "k": "view",
+   "name": "view-1",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "view",
+   "name": "view-2",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "view",
+   "name": "view-3",
+   "w": 1000,
+   "h": 450
+  }
+ ],
+ "zill-breeze": [
+  {
+   "k": "bedroom",
+   "name": "bedroom-1",
+   "w": 750,
+   "h": 1000
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-2",
+   "w": 750,
+   "h": 1000
+  },
+  {
+   "k": "kitchen",
+   "name": "kitchen-1",
+   "w": 750,
+   "h": 1000
+  },
+  {
+   "k": "living",
+   "name": "living-1",
+   "w": 750,
+   "h": 1000
+  },
+  {
+   "k": "bathroom",
+   "name": "bathroom-1",
+   "w": 750,
+   "h": 1000
+  },
+  {
+   "k": "view",
+   "name": "view-1",
+   "w": 750,
+   "h": 1000
+  },
+  {
+   "k": "view",
+   "name": "view-2",
+   "w": 1000,
+   "h": 750
+  }
+ ]
+}

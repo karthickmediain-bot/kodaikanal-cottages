@@ -79,7 +79,7 @@
     lines.push("Stay estimate: " + rs(q.total) + " (advance " + rs(q.adv) + ")");
     if (q.addNames.length) lines.push("Add-ons (please quote for my dates): " + q.addNames.join(", "));
     if (state.plan) lines.push("Plan: " + state.plan);
-    var ph = $("hpp-phone").value.trim();
+    var phEl = $("hpp-phone"), ph = phEl ? phEl.value.trim() : "";
     if (ph) lines.push("My number: " + ph);
     return lines.join("\n");
   }
@@ -155,8 +155,8 @@
       }
       render();
     });
-    ["hpp-out", "hpp-guests", "hpp-phone"].forEach(function (id) { $(id).addEventListener("change", render); });
-    $("hpp-phone").addEventListener("input", refreshLinks);
+    ["hpp-out", "hpp-guests"].forEach(function (id) { $(id).addEventListener("change", render); });
+    if ($("hpp-phone")) $("hpp-phone").addEventListener("input", refreshLinks);
     $("hpp-cot").addEventListener("change", function () { setCottages(+this.value, false); });
     if ($("hpp-fire")) $("hpp-fire").addEventListener("change", function () { toggleAdd("campfire", { label: "Campfire", price: CONFIG.fire }, this.checked); });
     all("[data-season]").forEach(function (b) {
@@ -173,6 +173,8 @@
       if (!q.inV || !q.outV) { err.textContent = "Please choose your check-in and check-out dates."; (q.inV ? $("hpp-out") : $("hpp-in")).focus(); return; }
       if (!q.nights) { err.textContent = "Check-out must be after check-in."; $("hpp-out").focus(); return; }
       if (state.season === "peak" && q.nights < CONFIG.peakMinNights) { err.textContent = "Peak season needs at least 2 nights."; $("hpp-out").focus(); return; }
+      var phv = $("hpp-phone"), digits = phv ? phv.value.replace(/\D/g, "") : "";
+      if (phv && digits.length < 10) { err.textContent = "Please enter your 10-digit mobile number so we can reach you."; phv.focus(); return; }
       $("hpp-msg").value = message();
       window.open(waHref(), "_blank", "noopener");
     });
