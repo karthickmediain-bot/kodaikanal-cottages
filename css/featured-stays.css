@@ -1,0 +1,41 @@
+.fs-section { --fs-p: var(--st-p, #145066); --fs-pd: var(--st-pd, #103e4e); --fs-soft: var(--st-soft, #eef2f8); --fs-ink: var(--st-ink, #14213d); --fs-pin: var(--st-a, #e2603b); --fs-hover: var(--st-soft, #cdeef2); padding: 56px 0; background: var(--fs-soft); }
+.fs-grid { column-count: 1; column-gap: 20px; display: block; }
+@media (min-width: 640px) {
+  .fs-grid { column-count: 2; }
+}
+@media (min-width: 1000px) {
+  .fs-grid { column-count: 3; }
+}
+.fs-card { display: block; break-inside: avoid; margin: 0 0 20px; padding: 10px 10px 18px; border-radius: 24px; background: #fff; box-shadow: 0 8px 22px rgba(30, 50, 90, .08); transition: transform .2s, box-shadow .2s; }
+.fs-card:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(30, 50, 90, .16); }
+.fs-photo { position: relative; display: block; overflow: hidden; border-radius: 18px; background: #dfe9ec; aspect-ratio: 4 / 3; }
+.fs-card:nth-child(4n + 1) .fs-photo { aspect-ratio: 1 / 1; }
+.fs-card:nth-child(4n + 2) .fs-photo { aspect-ratio: 4 / 3; }
+.fs-card:nth-child(4n + 3) .fs-photo { aspect-ratio: 4 / 4.6; }
+.fs-card:nth-child(4n) .fs-photo { aspect-ratio: 5 / 4; }
+.fs-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s; }
+.fs-card:hover .fs-photo img { transform: scale(1.05); }
+.fs-photo::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to top, rgba(10, 25, 40, .75), transparent); pointer-events: none; }
+.fs-price { position: absolute; left: 14px; bottom: 12px; z-index: 1; color: #fff; line-height: 1.1; }
+.fs-price b { font-size: 1.45rem; font-weight: 700; }
+.fs-price small { font-size: 12.5px; opacity: .9; }
+.fs-body { padding: 14px 10px 0; }
+.fs-body h3 { margin: 0 0 6px; font-size: 1.1rem; line-height: 1.25; }
+.fs-body h3 a { color: var(--fs-ink); text-decoration: none; }
+.fs-body h3 a:hover { text-decoration: underline; }
+.fs-area { display: flex; align-items: flex-start; gap: 7px; margin: 0 0 10px; font-size: 13.5px; line-height: 1.45; color: #5b6578; }
+.fs-area svg { flex: none; width: 16px; height: 16px; margin-top: 1px; fill: none; stroke: var(--fs-pin); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fs-facts { display: flex; flex-wrap: wrap; gap: 8px 16px; list-style: none; margin: 0 0 14px; padding: 0; }
+.fs-facts li { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: #2c3550; }
+.fs-facts svg { flex: none; width: 16px; height: 16px; fill: none; stroke: #5b6578; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.fs-actions { display: flex; align-items: center; gap: 8px; }
+.fs-btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: var(--fs-p); color: #fff; font-weight: 600; text-decoration: none; transition: background .2s; }
+.fs-btn:hover { background: var(--fs-pd); }
+.fs-actions .fs-btn { flex: 1; }
+.fs-btn--line { background: #fff; color: var(--fs-p); box-shadow: inset 0 0 0 1.5px var(--fs-p); }
+.fs-btn--line:hover { background: var(--fs-hover); }
+.fs-wa { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #1f9d55; }
+.fs-wa:hover { background: #178046; }
+.fs-wa svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; }
+.fs-more { margin: 28px 0 0; text-align: center; }
+.fs-card[hidden] { display: none !important; }

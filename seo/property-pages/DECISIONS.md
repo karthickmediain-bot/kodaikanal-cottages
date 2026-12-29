@@ -317,3 +317,9 @@ The two pages will be built only after the user approves 10.1 to 10.5.
 
 ## 10.7 Status: APPROVED and built
 User approved section 10 and chose **8 to 12 guests** for Ryan Cottage. Built as `test-property-blue-heaven-cottage.html` and `test-property-ryan-cottage.html` (generator: `property-pages-build/data.js`). Photos for both and the Blue Heaven map link are still placeholders. Netlify bundle now holds 12 pages.
+
+# 11. Featuring the stays on the home page and home stay page
+- Planned for about 32 stays, so no page lists them all. **Home page: 6 picks. Home stay page: 8 picks.** Both link to `all-stays-in-kodaikanal.html`, a filterable list (by size, "Show more" 12 at a time) that grows with the data.
+- Picks are set in `property-pages-build/featured.js` (`HOME_PICKS`, `STAYS_PICKS`). To add a property: add it to `data.js`, run `node property-pages-build/build.js` then `node property-pages-build/featured.js`.
+- Cards link to the current `test-property-*.html` files (user choice: pages stay noindex for now). Change `PAGE_URL` in `featured.js` when the pages get live URLs.
+- New files: `css/featured-stays.css`, `all-stays-in-kodaikanal.html` (noindex, not in sitemap). Sections added to `index.html` and `home-stay-in-kodaikanal.html`. Not pushed yet.
