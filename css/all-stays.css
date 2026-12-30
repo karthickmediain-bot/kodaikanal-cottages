@@ -378,3 +378,4 @@ body.fs-page::before { background: radial-gradient(900px 520px at 14% -6%, rgba(
 .fs-page .fs-grid--rows .fs-foot u small { color: rgba(255, 255, 255, .6); }
 .fs-page .fs-grid--rows .fs-go { background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .22); color: #fff; box-shadow: none; }
 .fs-page .fs-grid--rows .fs-card--ov:hover .fs-go { background: linear-gradient(135deg, #1b7378, #2a9aa0); border-color: transparent; color: #fff; box-shadow: 0 8px 20px rgba(42, 154, 160, .45); }
+.fs-page .site-header.is-hidden { transform: translateY(-100%); box-shadow: none; }

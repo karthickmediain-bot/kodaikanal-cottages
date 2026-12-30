@@ -120,7 +120,7 @@ const catTile = (kind, key, label, eyebrow, list) => { const th = list.filter((x
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css?v=hdr15" />
   <link rel="stylesheet" href="css/featured-stays.css?v=38" />
-  <link rel="stylesheet" href="css/all-stays.css?v=27" />
+  <link rel="stylesheet" href="css/all-stays.css?v=28" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-5SH1V9KRG7"></script>
   <script>
@@ -188,6 +188,21 @@ const catTile = (kind, key, label, eyebrow, list) => { const th = list.filter((x
   <div id="site-floating-cta" data-include="partials/floating-cta.html"></div>
   <script src="js/include.js"></script>
   <script src="js/main.js?v=lead4"></script>
+  <script>
+  (function () {
+    /* Site header: slides away while scrolling down, comes back on scroll up or at the top of the page. */
+    var hdr = null, last = window.pageYOffset, tick = false;
+    function find() { return hdr || (hdr = document.querySelector(".site-header")); }
+    function update() {
+      tick = false; var h = find(); if (!h) return;
+      var y = window.pageYOffset, d = y - last;
+      if (y < 120 || d < -6) h.classList.remove("is-hidden");
+      else if (d > 6) h.classList.add("is-hidden");
+      if (Math.abs(d) > 6) last = y;
+    }
+    window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(update); } }, { passive: true });
+  })();
+  </script>
   <script>
   (function () {
     /* Glass dropdowns: the native list cannot be styled, so each select gets a styled button and list. The select stays in the page and keeps the value. */
