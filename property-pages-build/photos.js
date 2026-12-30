@@ -7,7 +7,7 @@ const path = require("path");
 const cp = require("child_process");
 const SRC = process.argv[2];
 const ROOT = path.join(__dirname, "..");
-const FOLDERS = { "APPOLO COTTAGE": "apollo", BEVISTA: "be-vista", "GLADSTONE COTTAGE": "glad-stone", "HIDE AWAY": "hide-away", "JK COTTAGE": "jk-cottage", "STONE CREST": "stone-crest", "TULIPS VILLA": "tulips-villa", "VACATION VILLA": "vacation-villa", "ZHILL BREEZE HOLIDAYS": "zill-breeze" };
+const FOLDERS = { "APPOLO COTTAGE": "apollo", BEVISTA: "be-vista", "GLADSTONE COTTAGE": "glad-stone", "HIDE AWAY": "hide-away", "JK COTTAGE": "jk-cottage", "STONE CREST": "stone-crest", "TULIPS VILLA": "tulips-villa", "VACATION VILLA": "vacation-villa", "ZHILL BREEZE HOLIDAYS": "zill-breeze", "BLUE HEAVEN": "blue-heaven", "RYAN COTTAGE": "ryan" };
 const OVERRIDE = { "IMG_6759.jpg": "bedroom", "IMG_20230313_185321.jpg": "front", "Z.jpg": "bathroom" };
 const kind = (f) => {
   if (OVERRIDE[f]) return OVERRIDE[f];
@@ -27,7 +27,8 @@ const kind = (f) => {
 };
 const natural = (a, b) => a.localeCompare(b, undefined, { numeric: true });
 const probe = (f) => cp.execFileSync("ffprobe", ["-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0", f]).toString().trim().split(",").map(Number);
-const out = {};
+let out = {};
+try { out = JSON.parse(fs.readFileSync(path.join(__dirname, "photos.json"), "utf8")); } catch (e) {} // keep properties not in this run
 for (const [dir, id] of Object.entries(FOLDERS)) {
   const d = path.join(SRC, dir);
   if (!fs.existsSync(d)) continue;

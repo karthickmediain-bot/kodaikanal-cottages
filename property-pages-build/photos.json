@@ -754,5 +754,153 @@
    "w": 1000,
    "h": 750
   }
+ ],
+ "blue-heaven": [
+  {
+   "k": "front",
+   "name": "front",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-1",
+   "w": 750,
+   "h": 1000
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-2",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-3",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-4",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-5",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "campfire",
+   "name": "campfire-1",
+   "w": 562,
+   "h": 1000
+  },
+  {
+   "k": "living",
+   "name": "living-1",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "living",
+   "name": "living-2",
+   "w": 562,
+   "h": 1000
+  },
+  {
+   "k": "living",
+   "name": "living-3",
+   "w": 1000,
+   "h": 562
+  },
+  {
+   "k": "other",
+   "name": "other-1",
+   "w": 562,
+   "h": 1000
+  },
+  {
+   "k": "bathroom",
+   "name": "bathroom-1",
+   "w": 750,
+   "h": 1000
+  },
+  {
+   "k": "view",
+   "name": "view-1",
+   "w": 750,
+   "h": 1000
+  }
+ ],
+ "ryan": [
+  {
+   "k": "front",
+   "name": "front",
+   "w": 1600,
+   "h": 720
+  },
+  {
+   "k": "front",
+   "name": "outside-2",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-1",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-2",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "bedroom",
+   "name": "bedroom-3",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "campfire",
+   "name": "campfire-1",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "garden",
+   "name": "garden-1",
+   "w": 1000,
+   "h": 450
+  },
+  {
+   "k": "living",
+   "name": "living-1",
+   "w": 748,
+   "h": 1000
+  },
+  {
+   "k": "living",
+   "name": "living-2",
+   "w": 748,
+   "h": 1000
+  },
+  {
+   "k": "living",
+   "name": "living-3",
+   "w": 836,
+   "h": 1000
+  },
+  {
+   "k": "bathroom",
+   "name": "bathroom-1",
+   "w": 752,
+   "h": 1000
+  }
  ]
 }

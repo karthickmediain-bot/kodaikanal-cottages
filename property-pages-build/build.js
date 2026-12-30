@@ -251,36 +251,53 @@ function plans(p) {
 
 function faq(p, d) {
   const a = p.amen;
+  const v = [...p.id].reduce((n, c) => n + c.charCodeAt(0), 0) % 3; // picks one of three equivalent wordings per page
+  const guests = p.optGuests[0];
+  const plural = d.unitPlural;
   const priceA = d.multi
-    ? `${rs(p.rate.off)} outside peak season and ${rs(p.rate.peak)} in peak season, per ${p.unitWord}. The rate covers the stay only.`
-    : `${p.name} is ${rs(p.rate.off)} outside peak season and ${rs(p.rate.peak)} in peak season for the whole ${p.unitWord}. The rate covers the stay only. An extra person is ${rs(p.extra)}.`;
+    ? `One ${p.unitWord} at ${p.name} is ${rs(p.rate.off)} a night outside peak season and ${rs(p.rate.peak)} in peak season. The rate covers the stay only, so cabs and tours are quoted separately. Two ${plural} cost ${rs(p.rate.off * 2)} off season.`
+    : [
+        `${p.name} is ${rs(p.rate.off)} a night outside peak season and ${rs(p.rate.peak)} in peak season for the whole ${p.unitWord}. The rate covers the stay only, so cabs and tours are quoted separately. An extra person is ${rs(p.extra)}.`,
+        `The whole ${p.unitWord} costs ${rs(p.rate.off)} a night outside peak season and ${rs(p.rate.peak)} in peak season at ${p.name}. That covers the stay only, with cabs and tours quoted on top. Each extra person is ${rs(p.extra)}.`,
+        `Outside peak season ${p.name} is ${rs(p.rate.off)} a night, rising to ${rs(p.rate.peak)} in peak season, for the entire ${p.unitWord}. The rate covers the stay only, and cabs and tours are quoted separately. An extra person is ${rs(p.extra)}.`,
+      ][v];
   const guestsA = d.multi
-    ? `${p.optGuests[0].replace("guests", "").trim().replace("to", "to")} guests in each ${p.unitWord}. ${cap(WORD[p.units])} ${d.unitPlural} together take ${p.optGuests[p.units - 1].replace("Up to ", "up to ")}.`
-    : `${cap(p.name)} suits ${p.optGuests[0]}.`;
+    ? `Each ${p.unitWord} takes ${guests.replace(" guests", "")} guests, with ${WORD[d.beds]} bedrooms, ${p.bedType} and ${WORD[d.baths]} attached bathrooms. The rate is per ${p.unitWord}, so a smaller group books fewer ${plural}, and a larger group can book several together at ${p.name}.`
+    : `${p.name} suits ${guests}, with ${WORD[d.beds]} bedrooms with ${p.bedType}, ${WORD[d.baths]} attached bathrooms and ${d.livingText}. The whole ${p.unitWord} is yours, so nobody outside your group shares it. An extra person is ${rs(p.extra)}.`;
+  const childA = a.garden && a.play
+    ? `Yes, children are welcome at ${p.name}. The garden and the children's play area give them room to play outside while you relax. The person booking must be 21 or older, and you are responsible for your family's safety.`
+    : a.garden
+    ? `Yes, children are welcome at ${p.name}, and the garden gives them space to play outdoors. There is no separate children's play area. The person booking must be 21 or older, and you are responsible for your family's safety.`
+    : [
+        `Yes, children are welcome at ${p.name}. With ${WORD[d.baths]} attached bathrooms and ${d.livingText}, a family has its own space to settle in. The person booking must be 21 or older.`,
+        `Yes, the ${p.unitWord} is open to families with children. There is no garden or children's play area, but ${WORD[d.baths]} attached bathrooms and ${d.livingText} give everyone room indoors. The person booking must be 21 or older.`,
+        `Yes. Families with children are welcome here, and the ${p.unitWord} has ${WORD[d.beds]} bedrooms and ${d.livingText} for them. It has no garden or play area. The person booking must be 21 or older.`,
+      ][v];
   const foodA = a.food
-    ? `Yes, homemade food, cooked when you order it ahead. There is no self-cooking kitchen.`
+    ? `Yes. Homemade meals are cooked at ${p.name} when you order them ahead, so tell us before you arrive. There is no self-cooking kitchen, so order meals rather than cooking them yourselves.`
     : a.cook
-    ? `Meals are not provided at ${p.name}, but a cook is available on the property. There is no self-cooking kitchen.`
-    : `No. Meals are not provided at ${p.name}, and there is no self-cooking kitchen. Plan your meals in town.`;
-  const hasLake = p.places.some((x) => /Lake/.test(x[0]));
-  const lakeA = p.lakeFaq ? p.lakeFaq : p.id === "zill-breeze" ? "The lake is about 2 km away. The bus stand is about 3.3 km away." : `About ${p.lakeKm} km from the lake and the bus stand, on a good road.`;
-  const items = [
+    ? `Meals are not provided at ${p.name}, but a cook is available on the property. There is no self-cooking kitchen, so ask us before you arrive how to arrange food.`
+    : `No. Meals are not provided at ${p.name}, and there is no self-cooking kitchen. Plan your meals in town, where the lake is 2 km away and the bus stand about 3.3 km.`;
+  const near = p.places.slice(0, 2).map((x) => `${x[0]} ${x[1]} km`).join(", ");
+  const lakeFirst = p.lakeFaq ? p.lakeFaq : p.id === "zill-breeze" ? "The lake is about 2 km away, and the bus stand is about 3.3 km away." : `${p.name} is about ${p.lakeKm} km from the lake and the bus stand, on a good road.`;
+  const lakeA = `${lakeFirst} Nearby: ${near}. We also run cabs from Madurai, Coimbatore, Dindigul, Kodai Road and Palani.`;
+  const timeA = [
+    `Check-in at ${p.name} is from 12 PM and check-out is at 10 AM. Early check-in is free when available, so message us a day before. Pay 30% to hold your dates, and the balance at check-in.`,
+    `You can check in from 12 PM and must check out by 10 AM. Early check-in costs nothing when it is available, so ask a day ahead. The 30% advance holds your dates, and the rest is due on arrival.`,
+    `Arrive from 12 PM and leave by 10 AM. If you want to come earlier, ask a day before: early check-in is free when available. A 30% advance confirms the booking, and the balance is due when you check in.`,
+  ][v];
+  return [
     [d.multi ? `How much does a ${p.unitWord} cost per night?` : `How much does ${p.name} cost per night?`, priceA],
-    [d.multi ? `How many guests fit in a ${p.unitWord}?` : "How many guests can stay?", guestsA.replace(/^(\d+) to (\d+) guests guests/, "$1 to $2 guests")],
-    ["Can we bring children?", "Yes. Children are welcome. The person booking must be 21 or older."],
+    [d.multi ? `How many guests fit in a ${p.unitWord}?` : "How many guests can stay?", guestsA],
+    ["Can we bring children?", childA],
     ["Is food available?", foodA],
     p.uniqueQ,
     ["How far is it from Kodaikanal Lake?", lakeA],
-    ["What are the check-in and check-out times?", "Check-in from 12 PM and check-out at 10 AM. Early check-in is free when available. Ask a day before."],
+    ["What are the check-in and check-out times?", timeA],
   ];
-  return items;
 }
 
 function guestsAnswerFix(items, p, d) {
-  if (d.multi) {
-    const first = p.optGuests[0].replace(" guests", "");
-    items[1][1] = `${first} guests in each ${p.unitWord}. All ${WORD[p.units]} ${d.unitPlural} together take ${p.optGuests[p.units - 1].replace("Up to ", "up to ")}.`;
-  }
   return items;
 }
 
@@ -302,9 +319,28 @@ function build(p) {
   const g = gallery(p, d);
   const pl = plans(p);
   const faqItems = guestsAnswerFix(faq(p, d), p, d);
+  const pageUrl = SITE + p.file.replace(/\.html$/, "");
+  const imgDir = path.join(ROOT, "images", "properties", p.id);
+  const ogFile = fs.existsSync(path.join(imgDir, "front.webp")) ? "images/properties/" + p.id + "/front.webp" : "images/properties/" + p.id + "-cottage.webp";
+  const ogImg = SITE + ogFile;
+  const [geoLat, geoLng] = (p.mapQ || "").split(",").map(Number);
+  const rsPlain = (n) => "\u20B9" + n.toLocaleString("en-IN");
+  const jsonLd = (o) => '  <script type="application/ld+json">\n  ' + JSON.stringify(o, null, 2).replace(/\n/g, "\n  ") + "\n  </script>";
+  const amenityFeature = [["Wi-Fi", p.amen.wifi], ["Parking", p.amen.parking], ["Hot water", p.amen.hotwater], ["Power backup", p.amen.power]].filter((a) => a[1]).map((a) => ({ "@type": "LocationFeatureSpecification", name: a[0], value: true }));
+  const schemaBlocks = [
+    Object.assign({ "@context": "https://schema.org", "@type": "LodgingBusiness", name: p.name, description: p.meta, url: pageUrl, image: ogImg, telephone: "+91-7502345777",
+      priceRange: rsPlain(p.rate.off) + " - " + rsPlain(p.rate.peak) + " per " + p.unitWord + " per night" },
+      geoLat ? { geo: { "@type": "GeoCoordinates", latitude: geoLat, longitude: geoLng } } : {},
+      { address: { "@type": "PostalAddress", streetAddress: p.area, addressLocality: "Kodaikanal", addressRegion: "Tamil Nadu", addressCountry: "IN" }, checkinTime: "12:00", checkoutTime: "10:00", amenityFeature }),
+    { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+      { "@type": "ListItem", position: 2, name: "Stays in Kodaikanal", item: SITE + "home-stay-in-kodaikanal" },
+      { "@type": "ListItem", position: 3, name: p.name } ] },
+    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqItems.map((f) => ({ "@type": "Question", name: f[0], acceptedAnswer: { "@type": "Answer", text: f[1] } })) }
+  ].map(jsonLd).join("\n");
   const chooseLead = d.multi
-    ? `Every ${p.unitWord} has the same layout: ${WORD[d.beds]} bedrooms with ${p.bedType}, ${WORD[d.baths]} attached bathrooms and a living room. Pick the number of ${d.unitPlural} that fits your group.`
-    : `The whole ${p.unitWord} is yours: ${WORD[d.beds]} bedrooms with ${p.bedType}, ${WORD[d.baths]} attached bathrooms and ${d.livingText}. Pick the season that fits your dates and see your estimate.`;
+    ? `Each ${p.unitWord} has ${WORD[d.beds]} bedrooms with ${p.bedType}, ${WORD[d.baths]} attached bathrooms and ${d.livingText}, for ${p.optGuests[0]}. Choose how many ${d.unitPlural} you need to see your estimate.`
+    : `${cap(WORD[d.beds])} bedrooms with ${p.bedType}, ${WORD[d.baths]} attached bathrooms and ${d.livingText}, for ${p.optGuests[0]}. Choose peak or non-season dates to see what ${esc(p.name)} costs for your stay.`;
   const kickerIncluded = d.multi ? `Inside each ${p.unitWord}` : `Inside the ${p.unitWord}`;
   const cardNote = `Stay only &middot; ${p.amen.wifi ? "Wi-Fi &middot; " : ""}${p.amen.parking ? "Parking &middot; " : ""}${p.amen.caretaker ? "Caretaker" : "Housekeeping"}`;
   const cotOptions = d.multi
@@ -327,18 +363,40 @@ function build(p) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- TEST PAGE: not for the live site. Not linked from any page, not in the sitemap. -->
-  <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <title>${esc(p.title)}</title>
   <meta name="description" content="${esc(p.meta)}" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="${pageUrl}" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="${esc(p.title)}" />
+  <meta property="og:description" content="${esc(p.meta)}" />
+  <meta property="og:image" content="${ogImg}" />
+  <meta property="og:url" content="${pageUrl}" />
+  <meta property="og:site_name" content="Cottages Kodaikanal" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="${esc(p.title)}" />
+  <meta name="twitter:description" content="${esc(p.meta)}" />
+  <meta name="twitter:image" content="${ogImg}" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css?v=hdr15" />
   <link rel="stylesheet" href="css/happy-points.css?v=26" />
-  <link rel="stylesheet" href="css/property-pages.css?v=23" />
+  <link rel="stylesheet" href="css/property-pages.css?v=24" />
   <script>document.documentElement.className += " hpp-js";</script>
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5SH1V9KRG7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5SH1V9KRG7');
+  </script>
 </head>
 <body class="hpp-page">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -443,7 +501,7 @@ function build(p) {
     <!-- 2. PHOTOS -->
     <section class="hpp-sec hpp-sec--alt" id="photos">
       <div class="hpp-wrap">
-        <header class="hpp-head hpp-rv"><span class="hpp-kicker">Photos</span><h2>${esc(h.photos)}</h2><p>${g.allReal ? `A look around ${esc(p.name)}: the rooms, the views and the space outside.` : `Some photos of ${esc(p.name)} are still on their way. Placeholders show where each shot will appear.`}</p></header>
+        <header class="hpp-head hpp-rv"><span class="hpp-kicker">Photos</span><h2>${esc(h.photos)}</h2><p>${g.allReal ? `Bedrooms with ${p.bedType}, ${d.livingText} and the surroundings in ${esc(p.area)}: see ${esc(p.name)} before you book.` : `Some photos of ${esc(p.name)} are still on their way. Placeholders show where each shot will appear.`}</p></header>
         <div class="hpp-filters" id="hpp-filters" role="group" aria-label="Filter photos">
           ${g.buttons}
         </div>
@@ -513,7 +571,7 @@ function build(p) {
     <!-- 7. SAMPLE PLANS -->
     <section class="hpp-sec" id="plans">
       <div class="hpp-wrap">
-        <header class="hpp-head hpp-rv"><span class="hpp-kicker">Sample plans</span><h2>${esc(h.plans)}</h2><p>Not sure what to add? Start with a plan and change it as you like. Shown for ${d.multi ? "one " + p.unitWord : "the whole " + p.unitWord}, before extras.</p></header>
+        <header class="hpp-head hpp-rv"><span class="hpp-kicker">Sample plans</span><h2>${esc(h.plans)}</h2><p>Each plan is two non-season nights at ${rs(p.rate.off)} a night${d.multi ? " for one " + p.unitWord : ""}, plus the add-ons listed. Change any plan to fit your group.</p></header>
         <div class="hpp-plans">
           ${pl.html}
         </div>
@@ -582,6 +640,7 @@ function build(p) {
   <script src="js/include.js"></script>
   <script src="js/main.js?v=lead4"></script>
   <script src="js/property-page.js?v=3"></script>
+${schemaBlocks}
 </body>
 </html>
 `;

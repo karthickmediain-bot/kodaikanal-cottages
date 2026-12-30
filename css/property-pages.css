@@ -148,6 +148,8 @@
 .hpp-page .hpp-bar b { color: #f0d684; }
 .hpp-page .hpp-bar .hpp-btn { background: linear-gradient(135deg, #f08a2c, #e2711d); color: #fff; font-weight: 700; border: 0; box-shadow: 0 6px 16px rgba(226, 113, 29, .5); animation: hpp-ring 2.4s ease-out infinite; }
 .hpp-page .hpp-bar .hpp-btn:hover { background: #c95f12; }
+.hpp-page .hpp-bar .hpp-btn { white-space: nowrap; line-height: 1.2; padding: 0 18px; font-size: 14px; }
+.hpp-page .hpp-bar-btns { flex: none; }
 @media (prefers-reduced-motion: reduce) {
   .hpp-page .hpp-bar .hpp-btn { animation: none; }
 }

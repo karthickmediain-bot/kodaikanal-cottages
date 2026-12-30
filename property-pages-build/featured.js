@@ -1,7 +1,7 @@
 /* Adds the "featured stays" sections to index.html and home-stay-in-kodaikanal.html.
    Run from the project root:  node property-pages-build/featured.js
    Re-running replaces the section between the markers. Cards link to the property pages as they are named now
-   (test-property-*.html); update PAGE_URL() when the pages get their live URLs. */
+   (the property page files); update PAGE_URL() when the pages get their live URLs. */
 const fs = require("fs");
 const path = require("path");
 const props = require("./data.js");
@@ -14,7 +14,7 @@ const ALL_STAYS = "all-stays-in-kodaikanal.html";
 /* There will be about 32 stays, so the home page and home stay page show a fixed handful and link to the full list page.
    Change the picks here; the order is the display order. */
 const HOME_PICKS = ["happy-points", "vacation-villa", "be-vista", "glad-stone", "hide-away", "tulips-villa"];
-const STAYS_PICKS = ["happy-points", "vacation-villa", "be-vista", "glad-stone", "hide-away", "tulips-villa", "stone-crest", "apollo"];
+const STAYS_PICKS = ["happy-points", "vacation-villa", "be-vista", "glad-stone", "hide-away", "tulips-villa"];
 
 const HP = { id: "happy-points", file: "happy-points-cottages-kodaikanal.html", name: "Happy Points", area: "Parapatti, Attuvampatti", lakeKm: "6.5", units: 3, bedsPerUnit: 2, rate: { off: 3000 }, guests: "4 to 7 guests per cottage", img: "images/properties/happy-points/front.webp", w: 1280, h: 582, tag: "3 cottages" };
 
@@ -24,19 +24,6 @@ const ICON = {
   people: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.2 6-5.2s5.4 1.8 6 5.2M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.8c1.9.6 3.2 2.2 3.6 4.6"/></svg>',
   lake: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9c3-2 6 2 9 0s6 2 9 0M3 14c3-2 6 2 9 0s6 2 9 0M3 19c3-2 6 2 9 0s6 2 9 0"/></svg>',
 };
-function card(s) {
-  const wa = "https://wa.me/917502345777?text=" + encodeURIComponent(`Hi, I'd like to know more about ${s.name} in Kodaikanal`);
-  return `<article class="fs-card" data-size="${s.size}" data-price="${s.from}" data-cap="${s.cap}" data-q="${esc((s.name + " " + s.area).toLowerCase())}">
-          <a class="fs-photo" href="${s.url}" tabindex="-1" aria-hidden="true"><img src="${s.img}" alt="${esc(s.alt)}" width="${s.w}" height="${s.h}" loading="lazy" /><span class="fs-price"><b>${rs(s.from)}</b> <small>/ night</small></span></a>
-          <div class="fs-body">
-            <h3><a href="${s.url}">${esc(s.name)}</a></h3>
-            <p class="fs-area">${ICON.pin}${esc(s.area)}</p>
-            <ul class="fs-facts"><li>${ICON.bed}${esc(s.bedsText)}</li><li>${ICON.people}${esc(s.guestsText)}</li><li>${ICON.lake}${esc(s.lakeKm)} km to the lake</li></ul>
-            <div class="fs-actions"><a class="fs-btn" href="${s.url}">View stay</a><a class="fs-wa" href="${wa}" target="_blank" rel="noopener" aria-label="Ask about ${esc(s.name)} on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-4.7 0-8.5 3.8-8.5 8.5 0 1.5.4 2.9 1.1 4.2L3.5 20.5l4.5-1.1c1.2.6 2.6 1 4 1 4.7 0 8.5-3.8 8.5-8.5S16.7 3.5 12 3.5Z"/></svg></a></div>
-          </div>
-        </article>`;
-}
-
 const stays = [Object.assign({}, HP, { url: HP.file, alt: "Happy Points cottages in Attuvampatti, Kodaikanal", from: HP.rate.off, size: "multi", cap: 21, bedsText: "3 cottages × 2 bedrooms", guestsText: "4 to 7 guests each" })];
 props.forEach((p) => {
   const ph = photos[p.id] || [];
@@ -56,7 +43,7 @@ byId["happy-points"] = stays[0];
 
 /* Photo card with the details on the photo, used by the all-stays list */
 function overlayCard(s) {
-  return `<a class="fs-card fs-card--ov" href="${s.url}" data-size="${s.size}" data-price="${s.from}" data-cap="${s.cap}" data-q="${esc((s.name + " " + s.area).toLowerCase())}" aria-label="${esc(s.name)}, from ${rs(s.from)} a night"><img src="${s.img}" alt="${esc(s.alt)}" width="${s.w}" height="${s.h}" loading="lazy" /><span class="fs-ov"><span class="fs-tag">${esc(s.tag)}</span><span class="fs-panel"><b>${esc(s.name)}</b><em>${ICON.pin}${esc(s.area)}</em><span class="fs-chips"><i>${ICON.people}${esc(s.guestsText)}</i><i>${ICON.lake}${esc(s.lakeKm)} km to lake</i></span><span class="fs-foot"><u><small>From</small> ${rs(s.from)}<small>/night</small></u><span class="fs-go">View stay &rarr;</span></span></span></span></a>`;
+  return `<a class="fs-card fs-card--ov" href="${s.url}" data-size="${s.size}" data-price="${s.from}" data-cap="${s.cap}" data-q="${esc([s.name, s.area, s.tag, s.bedsText, s.guestsText].join(" ").toLowerCase())}" aria-label="${esc(s.name)}, from ${rs(s.from)} a night"><img src="${s.img}" alt="${esc(s.alt)}" width="${s.w}" height="${s.h}" loading="lazy" /><span class="fs-ov"><span class="fs-tag">${esc(s.tag)}</span><span class="fs-panel"><b>${esc(s.name)}</b><em>${ICON.pin}${esc(s.area)}</em><span class="fs-chips"><i>${ICON.people}${esc(s.guestsText)}</i><i>${ICON.lake}${esc(s.lakeKm)} km to lake</i></span><span class="fs-foot"><u><small>From</small> ${rs(s.from)}<small>/night</small></u><span class="fs-go">View stay &rarr;</span></span></span></span></a>`;
 }
 
 function section(kind) {
@@ -72,8 +59,8 @@ function section(kind) {
         <h2 id="fs-heading-${kind}">${head[0]}</h2>
         <p>${head[1]}</p>
       </div>
-      <div class="container fs-grid">
-        ${picks.map(card).join("\n        ")}
+      <div class="container fs-grid fs-grid--rows">
+        ${picks.map(overlayCard).join("\n        ")}
       </div>
       <div class="container">${foot}</div>
     </section>
@@ -93,10 +80,11 @@ function inject(file, kind, anchorRe, cssAfter) {
   console.log("updated", file, kind);
 }
 inject("index.html", "home", /<section class="featured-cottages"/, '<link rel="stylesheet" href="css/home-new.css?v=60" />');
-inject("home-stay-in-kodaikanal.html", "stays", /<section id="experiences"/, '<link rel="stylesheet" href="css/stays.css?v=5" />');
+inject("home-stay-in-kodaikanal.html", "stays", /<section class="bg-alt" id="why-homestay"/, '<link rel="stylesheet" href="css/stays.css?v=5" />');
 
 /* ---- Full list page: hero, search, size filters, sort and "show more", built from the same data, so it grows to 32+ stays ---- */
 (function directory() {
+  const SUGGEST = ["Villa", "Cottage", "Home stay", "Apartment", "Attuvampatti", "Parapatti", "Panchayat Road"];
   const FILTERS = [["all", "All stays"], ["2", "2 bedrooms"], ["3", "3 bedrooms"], ["4", "4+ bedrooms"], ["multi", "Several cottages"]];
   const minPrice = Math.min.apply(null, stays.map((x) => x.from));
   const maxCap = Math.max.apply(null, stays.map((x) => x.cap));
@@ -106,17 +94,38 @@ inject("home-stay-in-kodaikanal.html", "stays", /<section id="experiences"/, '<l
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- TEST PAGE: not for the live site. Not in the sitemap. -->
-  <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <title>All Kodaikanal Stays: Cottages, Villas and Homestays | Cottages Kodaikanal</title>
   <meta name="description" content="Browse every stay managed by Cottages Kodaikanal by size and price, with photos, distance to the lake and a WhatsApp booking." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.cottageskodaikanal.com/all-stays-in-kodaikanal" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="All Kodaikanal Stays: Cottages, Villas and Homestays | Cottages Kodaikanal" />
+  <meta property="og:description" content="Browse every stay managed by Cottages Kodaikanal by size and price, with photos, distance to the lake and a WhatsApp booking." />
+  <meta property="og:image" content="https://www.cottageskodaikanal.com/images/properties/happy-points/front.webp" />
+  <meta property="og:url" content="https://www.cottageskodaikanal.com/all-stays-in-kodaikanal" />
+  <meta property="og:site_name" content="Cottages Kodaikanal" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="All Kodaikanal Stays: Cottages, Villas and Homestays | Cottages Kodaikanal" />
+  <meta name="twitter:description" content="Browse every stay managed by Cottages Kodaikanal by size and price, with photos, distance to the lake and a WhatsApp booking." />
+  <meta name="twitter:image" content="https://www.cottageskodaikanal.com/images/properties/happy-points/front.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css?v=hdr15" />
-  <link rel="stylesheet" href="css/featured-stays.css?v=36" />
-  <link rel="stylesheet" href="css/all-stays.css?v=5" />
+  <link rel="stylesheet" href="css/featured-stays.css?v=38" />
+  <link rel="stylesheet" href="css/all-stays.css?v=12" />
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5SH1V9KRG7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5SH1V9KRG7');
+  </script>
 </head>
 <body class="fs-page">
   <div id="site-header" data-include="partials/header.html"></div>
@@ -159,9 +168,11 @@ inject("home-stay-in-kodaikanal.html", "stays", /<section id="experiences"/, '<l
         <div class="fs-bar">
           <div class="fs-bar-head"><h2>Find your stay</h2><p class="fs-count" id="fs-count" aria-live="polite"></p></div>
           <div class="fs-toolbar">
-            <label class="fs-search"><span class="fs-vh">Search stays</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" id="fs-q" placeholder="Search by name or area, e.g. Attuvampatti" autocomplete="off" /><button type="button" class="fs-clear" id="fs-clear" aria-label="Clear search" hidden>&times;</button></label>
+            <label class="fs-search"><span class="fs-vh">Search stays</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><input type="search" id="fs-q" placeholder="Search name, area or type, e.g. villa" autocomplete="off" /><kbd class="fs-kbd" id="fs-kbd" aria-hidden="true">/</kbd><button type="button" class="fs-clear" id="fs-clear" aria-label="Clear search" hidden>&times;</button></label>
+            <label class="fs-sort fs-sort--g"><span class="fs-sort-l">Group size</span><select id="fs-guests" aria-label="Group size"><option value="0">Any size</option><option value="4">4+ guests</option><option value="8">8+ guests</option><option value="12">12+ guests</option><option value="20">20+ guests</option></select></label>
             <label class="fs-sort"><span class="fs-sort-l">Sort by</span><select id="fs-sort"><option value="rec">Recommended</option><option value="pa">Price: low to high</option><option value="pd">Price: high to low</option><option value="cap">Biggest group first</option></select></label>
           </div>
+          <div class="fs-suggest" id="fs-suggest" aria-label="Quick searches"><span>Try</span>${SUGGEST.map((t) => `<button type="button" data-s="${t.toLowerCase()}">${t}</button>`).join("")}<button type="button" class="fs-reset" id="fs-reset" hidden>Reset all</button></div>
           <div class="fs-filters" id="fs-filters" role="group" aria-label="Filter stays by size">${FILTERS.map((f, i) => { const n = f[0] === "all" ? stays.length : stays.filter((x) => x.size === f[0]).length; return `<button type="button" data-f="${f[0]}" aria-pressed="${i === 0}">${f[1]}<span class="fs-n">${n}</span></button>`; }).join("")}</div>
         </div>
       </div>
@@ -237,15 +248,17 @@ inject("home-stay-in-kodaikanal.html", "stays", /<section id="experiences"/, '<l
   </script>
   <script>
   (function () {
-    var STEP = 12, shown = STEP, filter = "all", term = "", sort = "rec";
+    var STEP = 12, shown = STEP, filter = "all", term = "", sort = "rec", minGuests = 0;
     var grid = document.getElementById("fs-grid");
     var cards = [].slice.call(grid.querySelectorAll(".fs-card"));
     cards.forEach(function (c, i) { c._i = i; });
-    var more = document.getElementById("fs-more"), count = document.getElementById("fs-count"), empty = document.getElementById("fs-empty");
+    var reset = document.getElementById("fs-reset"), more = document.getElementById("fs-more"), count = document.getElementById("fs-count"), empty = document.getElementById("fs-empty");
     function n(c, k) { return +c.getAttribute("data-" + k); }
     function render() {
+      var terms = term ? term.split(/\s+/) : [];
       var list = cards.filter(function (c) {
-        return (filter === "all" || c.getAttribute("data-size") === filter) && (!term || c.getAttribute("data-q").indexOf(term) > -1);
+        var hay = c.getAttribute("data-q");
+        return (filter === "all" || c.getAttribute("data-size") === filter) && n(c, "cap") >= minGuests && terms.every(function (t) { return hay.indexOf(t) > -1; });
       });
       list.sort(function (a, b) {
         if (sort === "pa") return n(a, "price") - n(b, "price") || a._i - b._i;
@@ -257,7 +270,8 @@ inject("home-stay-in-kodaikanal.html", "stays", /<section id="experiences"/, '<l
       list.slice(0, shown).forEach(function (c) { c.hidden = false; grid.appendChild(c); });
       more.hidden = list.length <= shown;
       empty.hidden = list.length > 0;
-      count.textContent = list.length ? "Showing " + Math.min(shown, list.length) + " of " + list.length + " stays" : "";
+      count.textContent = list.length ? "Showing " + Math.min(shown, list.length) + " of " + list.length + " stay" + (list.length === 1 ? "" : "s") : "No stays found";
+      reset.hidden = !(term || filter !== "all" || minGuests || sort !== "rec");
     }
     document.getElementById("fs-filters").addEventListener("click", function (e) {
       var b = e.target.closest("button"); if (!b) return;
@@ -268,10 +282,30 @@ inject("home-stay-in-kodaikanal.html", "stays", /<section id="experiences"/, '<l
     var q = document.getElementById("fs-q"), clr = document.getElementById("fs-clear");
     q.addEventListener("input", function () { term = this.value.trim().toLowerCase(); clr.hidden = !this.value; shown = STEP; render(); });
     clr.addEventListener("click", function () { q.value = ""; q.dispatchEvent(new Event("input")); q.focus(); });
+    document.getElementById("fs-guests").addEventListener("change", function () { minGuests = +this.value; shown = STEP; render(); });
+    document.getElementById("fs-suggest").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-s]"); if (!b) return;
+      q.value = b.getAttribute("data-s"); q.dispatchEvent(new Event("input")); q.focus();
+    });
+    reset.addEventListener("click", function () {
+      q.value = ""; term = ""; clr.hidden = true; filter = "all"; minGuests = 0; sort = "rec"; shown = STEP;
+      document.getElementById("fs-guests").value = "0"; document.getElementById("fs-sort").value = "rec";
+      [].forEach.call(document.getElementById("fs-filters").children, function (x, i) { x.setAttribute("aria-pressed", String(i === 0)); });
+      render();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "/" && !/^(INPUT|SELECT|TEXTAREA)$/.test((document.activeElement || {}).tagName || "")) { e.preventDefault(); q.focus(); }
+      if (e.key === "Escape" && document.activeElement === q && q.value) { q.value = ""; q.dispatchEvent(new Event("input")); }
+    });
+    q.addEventListener("focus", function () { document.getElementById("fs-kbd").hidden = true; });
+    q.addEventListener("blur", function () { document.getElementById("fs-kbd").hidden = false; });
     document.getElementById("fs-sort").addEventListener("change", function () { sort = this.value; shown = STEP; render(); });
     more.addEventListener("click", function () { shown += STEP; render(); });
     render();
   })();
+  </script>
+  <script type="application/ld+json">
+  ${JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://www.cottageskodaikanal.com/" }, { "@type": "ListItem", position: 2, name: "All stays" }] })}
   </script>
 </body>
 </html>

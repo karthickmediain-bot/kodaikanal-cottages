@@ -10,7 +10,7 @@ const OUT = path.join(ROOT, "netlify-property-pages");
 const SITE = "https://www.cottageskodaikanal.com/";
 
 const pages = ["happy-points-cottages-kodaikanal.html"].concat(
-  fs.readdirSync(ROOT).filter((f) => /^test-property-.*\.html$/.test(f)).sort()
+  require("./data.js").map((p) => p.file).sort()
 );
 
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -76,7 +76,7 @@ pages.forEach((file) => {
 // shared scripts the pages load at run time
 ["js/include.js", "js/main.js", "partials/header.html", "partials/footer.html", "partials/floating-cta.html", "favicon.ico", "favicon-32.png", "apple-touch-icon.png", "icon-192.png"].forEach(copyAsset);
 
-const label = (f) => f.replace(/^test-property-|\.html$/g, "").replace(/happy-points-cottages-kodaikanal/, "happy-points").replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+const label = (f) => f.replace(/\.html$/g, "").replace(/happy-points-cottages-kodaikanal/, "happy-points").replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 fs.writeFileSync(path.join(OUT, "index.html"), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Property pages preview</title>
 <style>body{font-family:system-ui,sans-serif;max-width:560px;margin:48px auto;padding:0 20px;color:#103e4e}li{margin:10px 0}a{color:#145066;font-weight:600}</style></head>
