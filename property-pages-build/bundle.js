@@ -54,7 +54,7 @@ function scanCss(rel, css) {
 }
 
 pages.forEach((file) => {
-  let html = fs.readFileSync(path.join(ROOT, file), "utf8");
+  let html = fs.readFileSync(path.join(ROOT, "property", file), "utf8");
   const out = file === "happy-points-cottages-kodaikanal.html" ? file : file;
   if (file === "happy-points-cottages-kodaikanal.html") {
     // The approved page is live-ready: for the preview, keep it out of search and off the live lead sheet.

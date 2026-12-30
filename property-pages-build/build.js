@@ -9,6 +9,8 @@ const props = require("./data.js");
 
 const ROOT = path.join(__dirname, "..");
 const SITE = "https://www.cottageskodaikanal.com/";
+/* Pages live in /property/, so shared css, js, images and partials are linked from the site root. */
+const absPaths = (h) => h.replace(/\b(href|src|data-include)="(css|js|images|partials)\//g, '$1="/$2/');
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const rs = (n) => "₹" + n.toLocaleString("en-IN");
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -319,7 +321,7 @@ function build(p) {
   const g = gallery(p, d);
   const pl = plans(p);
   const faqItems = guestsAnswerFix(faq(p, d), p, d);
-  const pageUrl = SITE + p.file.replace(/\.html$/, "");
+  const pageUrl = SITE + "property/" + p.file.replace(/\.html$/, "");
   const imgDir = path.join(ROOT, "images", "properties", p.id);
   const ogFile = fs.existsSync(path.join(imgDir, "front.webp")) ? "images/properties/" + p.id + "/front.webp" : "images/properties/" + p.id + "-cottage.webp";
   const ogImg = SITE + ogFile;
@@ -647,6 +649,7 @@ ${schemaBlocks}
 }
 
 props.forEach((p) => {
-  fs.writeFileSync(path.join(ROOT, p.file), build(p));
+  fs.mkdirSync(path.join(ROOT, "property"), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, "property", p.file), absPaths(build(p)));
   console.log("wrote", p.file);
 });

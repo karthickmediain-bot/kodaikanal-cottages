@@ -36,6 +36,21 @@ RewriteCond %{HTTPS} off
 RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
 RewriteRule ^ https://www.cottageskodaikanal.com%{REQUEST_URI} [R=301,L]
 
+# 301: property pages and the all-stays list moved into /property/ (old root addresses -> new)
+RewriteRule ^happy-points-cottages-kodaikanal(\.html)?/?$ /property/happy-points-cottages-kodaikanal [R=301,L]
+RewriteRule ^vacation-villa-kodaikanal(\.html)?/?$ /property/vacation-villa-kodaikanal [R=301,L]
+RewriteRule ^jk-cottage-kodaikanal(\.html)?/?$ /property/jk-cottage-kodaikanal [R=301,L]
+RewriteRule ^hide-away-cottages-kodaikanal(\.html)?/?$ /property/hide-away-cottages-kodaikanal [R=301,L]
+RewriteRule ^stone-crest-cottage-kodaikanal(\.html)?/?$ /property/stone-crest-cottage-kodaikanal [R=301,L]
+RewriteRule ^be-vista-home-stay-kodaikanal(\.html)?/?$ /property/be-vista-home-stay-kodaikanal [R=301,L]
+RewriteRule ^zill-breeze-apartment-kodaikanal(\.html)?/?$ /property/zill-breeze-apartment-kodaikanal [R=301,L]
+RewriteRule ^apollo-cottage-kodaikanal(\.html)?/?$ /property/apollo-cottage-kodaikanal [R=301,L]
+RewriteRule ^glad-stone-cottage-kodaikanal(\.html)?/?$ /property/glad-stone-cottage-kodaikanal [R=301,L]
+RewriteRule ^tulips-villa-kodaikanal(\.html)?/?$ /property/tulips-villa-kodaikanal [R=301,L]
+RewriteRule ^blue-heaven-cottage-kodaikanal(\.html)?/?$ /property/blue-heaven-cottage-kodaikanal [R=301,L]
+RewriteRule ^ryan-cottage-kodaikanal(\.html)?/?$ /property/ryan-cottage-kodaikanal [R=301,L]
+RewriteRule ^all-stays-in-kodaikanal(\.html)?/?$ /property/all-stays-in-kodaikanal [R=301,L]
+
 # 301: old capitalised live URLs -> lowercase (Linux hosts are case-sensitive).
 # Must stay above the generic rules below; the optional .html is absorbed here.
 RewriteRule ^Dormitory-in-kodaikanal(\.html)?/?$ /dormitory-in-kodaikanal [R=301,L]

@@ -33,3 +33,7 @@ Do not use memory, general knowledge, earlier versions of a page, other pages on
 ## Cross-selling is allowed (from the playbook, not the spreadsheet)
 
 The spreadsheet covers the stay itself. Mentions of the site's own cab routes (Madurai, Coimbatore, Dindigul, Kodai Road, Palani), local sightseeing cabs, jeep safari, campfire, tours and packages are **cross-selling** and are taken from `seo/property-pages/property-page-conversion-playbook.md` (section 2.6 "Rates already published" and section 6.3). Use the playbook's published prices and link to the matching site page. Do not remove these mentions as "unsourced".
+
+## Where the pages live
+
+The 12 property pages and the all-stays page are in the `property/` folder (URLs `/property/<name>`). `build.js` and `featured.js` write there and link css, js, images and partials from the site root (`/css/...`). Old root addresses 301 to the new ones in `.htaccess`.
